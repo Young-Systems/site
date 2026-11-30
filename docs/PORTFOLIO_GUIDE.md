@@ -8,6 +8,7 @@ Open `src/data/projects.ts` and add an entry to the `projects` list:
 
 ```ts
 {
+  category: 'lab', // enterprise, development, or lab
   title: 'Microsoft 365 Reporting Toolkit',
   description: 'PowerShell reporting and validation tools for Microsoft 365 environments.',
   tags: ['PowerShell', 'Microsoft Graph', 'Microsoft 365'],
@@ -17,7 +18,9 @@ Open `src/data/projects.ts` and add an entry to the `projects` list:
 },
 ```
 
-- List order controls the order on the Projects page.
+- Projects are grouped by deployment context; list order controls the order within each group.
+- Use `enterprise` for professional implementations, `development` for professional work in progress, and `lab` for personal lab work.
+- Status tracks progress separately from deployment context.
 - `featured: true` also places the project on the homepage.
 - The homepage displays up to three featured projects.
 - `href` makes the card clickable.

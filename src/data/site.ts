@@ -8,7 +8,7 @@ if (!['business', 'portfolio', 'limited'].includes(configuredMode)) {
 export const siteMode = configuredMode as SiteMode;
 export const isLimitedAvailability = siteMode === 'limited';
 export const isBusiness = siteMode !== 'portfolio';
-export const availabilityMessage = 'Limited availability: primarily weekday evenings after work and weekends (Eastern Time). Project timelines and meeting windows are agreed in advance.';
+export const availabilityMessage = 'Planned engineering support after 5 PM Eastern on weekdays, with weekend work by arrangement. A fit for scheduled cutovers, automation, and project backlog work. Scope, meeting times, and handoff are agreed before work begins.';
 export const siteDescription = isLimitedAvailability
   ? 'Young Systems provides scoped engineering services for MSPs and businesses, primarily on weekday evenings and weekends.'
   : isBusiness

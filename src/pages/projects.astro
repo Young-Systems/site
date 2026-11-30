@@ -1,16 +1,16 @@
 ---
-import { isBusiness } from '../data/site';
-if (isBusiness) return Astro.redirect('/services');
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { projects } from '../data/projects';
+import { projects, projectCategories } from '../data/projects';
 ---
 
 <BaseLayout title="Projects | Young Systems" description="Infrastructure, Microsoft cloud, and automation projects by Samuel Young.">
   <header class="page-header"><p class="eyebrow">Projects</p><h1>Systems, scripts, and infrastructure.</h1><p>Selected work across cloud platforms, automation, networking, and the homelab.</p></header>
-  <section class="section">
-    <div class="grid">
-      {projects.map((project) => <ProjectCard project={project} />)}
-    </div>
-  </section>
+  <nav class="actions" aria-label="Project categories">
+    {Object.entries(projectCategories).map(([key, category]) => <a class="button" href={`#${key}`}>{category.title}</a>)}
+  </nav>
+  {Object.entries(projectCategories).map(([key, category]) => <section id={key} class="section" aria-labelledby={`${key}-heading`}>
+    <div class="section-heading"><div><p class="eyebrow">Deployment context</p><h2 id={`${key}-heading`}>{category.title}</h2></div><p>{category.description}</p></div>
+    <div class="grid">{projects.filter(project => project.category === key).map(project => <ProjectCard project={project} />)}</div>
+  </section>)}
 </BaseLayout>

@@ -12,6 +12,7 @@ const {
   title = isLimitedAvailability ? 'Young Systems | Evening & Weekend Engineering Services' : isBusiness ? 'Young Systems | Engineering for MSPs & Businesses' : 'Young Systems | Systems Engineering & Automation',
   description = siteDescription,
 } = Astro.props;
+const isPreview = import.meta.env.PUBLIC_SITE_PREVIEW === 'true';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -21,6 +22,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    {isPreview && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#090e16" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href="/favicon-v2.png" />
@@ -34,6 +36,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body data-site-mode={siteMode}>
     <a class="skip-link" href="#main">Skip to content</a>
+    {isPreview && <aside class="preview-banner" aria-label="Website preview"><strong>Beta preview</strong> · Includes scheduled articles. Changes are awaiting review. <a href="https://young-systems.com">Visit the live site</a></aside>}
     <div class="shell">
       <Header />
       <main id="main"><slot /></main>

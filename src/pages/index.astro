@@ -20,7 +20,7 @@ const featuredProjects = projects.filter((project) => project.featured).slice(0,
       <p class="eyebrow">{isBusiness ? 'Young Systems / Independent systems engineering' : 'Samuel Young / Systems Engineer'}</p>
       <h1>Infrastructure that works. <span>Automation that lasts.</span></h1>
       <p class="hero-copy">{isLimitedAvailability ? 'Scoped engineering support for MSPs and businesses, primarily after work and on weekends. Plan migrations, identity improvements, automation, and integrations around agreed delivery windows, with clear documentation and handoff.' : isBusiness ? 'Engineering support for MSPs and businesses. From migrations and identity to automation and integrations, Young Systems helps turn a defined scope into a working, documented solution.' : 'Projects and articles on Microsoft cloud, infrastructure, identity, and automation.'}</p>
-      {isLimitedAvailability && <p class="availability-note">{availabilityMessage}</p>}
+      {isBusiness && <p class="availability-note">{availabilityMessage}</p>}
       <div class="actions">
         <a class="button primary" href={isBusiness ? "/services#inquiry" : "/projects"}>{isBusiness ? "Discuss a project" : "Explore projects"} <span aria-hidden="true">→</span></a>
         <a class="button" href={isBusiness ? "/services" : "/blog"}>{isBusiness ? "Explore services" : "Read articles"}</a>
@@ -45,7 +45,7 @@ const featuredProjects = projects.filter((project) => project.featured).slice(0,
     <section class="services-callout" aria-label="MSP partnerships"><div><p class="eyebrow">An extension of your delivery team</p><h2>White glove service. White label delivery.</h2><p>Offer attentive project delivery under your own brand. Young Systems works within your delivery process, follows your agreed client communication standards, and prepares documentation for your team to own. You retain the client relationship.</p></div><a class="button" href="/services#inquiry">Discuss a partnership</a></section>
   </>}
 
-  {!isBusiness && <section class="section">
+  <section class="section">
     <div class="section-heading">
       <div><p class="eyebrow">Selected work</p><h2>Built from real operational problems.</h2></div>
       <p>Practical work across Microsoft cloud, networking, self-hosted infrastructure, and automation.</p>
@@ -53,8 +53,8 @@ const featuredProjects = projects.filter((project) => project.featured).slice(0,
     <div class="grid">
       {featuredProjects.map((project) => <ProjectCard project={project} />)}
     </div>
-    <div class="actions"><a class="button" href="/projects">View all projects →</a></div>
-  </section>}
+    <div class="actions"><a class="button" href="/projects">View all projects</a></div>
+  </section>
 
   <section class="section">
     <div class="section-heading">
