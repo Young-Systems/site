@@ -2,6 +2,7 @@
 import { isBusiness } from '../data/site';
 const path = Astro.url.pathname;
 const groups = [
+  ...(isBusiness ? [{ label: 'Work together', links: [['Services', '/services'], ['MSP partnerships', '/msp-partners'], ['Pricing', '/pricing']] }] : []),
   { label: 'Resources', links: [['Articles', '/blog'], ['Projects', '/projects'], ['Updates', '/updates']] },
   { label: isBusiness ? 'About Us' : 'About Me', links: [[isBusiness ? 'Young Systems' : 'My Profile', '/about'], ['Certifications', '/certifications']] },
 ];
@@ -15,8 +16,6 @@ const groups = [
   </button>
   <nav id="site-nav" aria-label="Primary navigation">
     <a class="nav-home" href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
-    {isBusiness && <a href="/services" aria-current={path.startsWith('/services') ? 'page' : undefined}>Services</a>}
-    {isBusiness && <a href="/pricing" aria-current={path.startsWith('/pricing') ? 'page' : undefined}>Pricing</a>}
     {groups.map(group => <details class="nav-group">
       <summary class:list={{'is-current': group.links.some(([,href]) => path.startsWith(href))}}>{group.label}<span class="nav-chevron" aria-hidden="true"></span></summary>
       <div class="nav-dropdown">{group.links.map(([label,href]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}</div>
