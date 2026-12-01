@@ -8,6 +8,7 @@ export interface Project {
   category: ProjectCategory;
   title: string;
   description: string;
+  summary?: string;
   tags: string[];
   status: string;
   href?: string;
@@ -28,6 +29,7 @@ export const projects: Project[] = [
   {
     category: 'professional',
     title: 'Identity and Access Management Improvements',
+    summary: 'Microsoft Graph reporting to review group membership and standardize access with department owners.',
     description: 'By utilizing Graph, I am able to build a custom report to export current user and group membership. With this data, I work with department heads to confirm usage and standardize access provisions.',
     tags: ['Microsoft 365', 'Microsoft Graph', 'Entra ID'],
     status: 'In progress',

@@ -1,90 +1,68 @@
 ---
-import { isBusiness, isLimitedAvailability, availabilityMessage } from '../data/site';
-import { services, servicesConfig } from '../data/services';
+import { isBusiness } from '../data/site';
+import { servicesConfig } from '../data/services';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
 import SocialPostCard from '../components/SocialPostCard.astro';
 import { socialPosts } from '../data/social';
 import { getCollection } from 'astro:content';
 import { projects } from '../data/projects';
 import { isPostPublished } from '../utils/posts';
-import { formatEasternDateTime, getPublicationDate } from '../utils/dates';
-
+import { getPublicationDate } from '../utils/dates';
 const posts = (await getCollection('blog', ({ data }) => isPostPublished(data)))
-  .sort((a, b) => getPublicationDate(b).valueOf() - getPublicationDate(a).valueOf())
-  .slice(0, 2);
-const featuredProjects = projects.filter((project) => project.featured).slice(0, 3);
+  .sort((a, b) => getPublicationDate(b).valueOf() - getPublicationDate(a).valueOf()).slice(0, 2);
+const featuredProjects = projects.filter(project => project.featured).slice(0, 3);
+const serviceGroups = [
+  { kind: 'cloud' as const, title: 'Microsoft Cloud & Identity', text: 'Migrations, Microsoft 365, Entra ID, and Intune. A clear plan for your users and devices.' },
+  { kind: 'automation' as const, title: 'Automation & Integrations', text: 'PowerShell, Microsoft Graph, and connected MSP tools. Less repetition, more time for your team.' },
+  { kind: 'network' as const, title: 'Infrastructure', text: 'Windows, hybrid systems, and networking. Build and improve the foundation your business runs on.' },
+];
+const dateLabel = (date: Date) => new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' }).format(date);
 ---
-
 <BaseLayout>
-  <section class="hero">
-    <div>
-      <p class="eyebrow">{isBusiness ? 'Young Systems / Independent systems engineering' : 'Samuel Young / Systems Engineer'}</p>
-      <h1>Infrastructure that works. <span>Automation that lasts.</span></h1>
-      <p class="hero-copy">{isLimitedAvailability ? 'Scoped engineering support for MSPs and businesses, primarily after work and on weekends. Plan migrations, identity improvements, automation, and integrations around agreed delivery windows, with clear documentation and handoff.' : isBusiness ? 'Engineering support for MSPs and businesses. From migrations and identity to automation and integrations, Young Systems helps turn a defined scope into a working, documented solution.' : 'Projects and articles on Microsoft cloud, infrastructure, identity, and automation.'}</p>
-      {isBusiness && <p class="availability-note">{availabilityMessage}</p>}
-      <div class="actions">
-        <a class="button primary" href={isBusiness ? "/services#inquiry" : "/projects"}>{isBusiness ? "Discuss a project" : "Explore projects"} <span aria-hidden="true">→</span></a>
-        <a class="button" href={isBusiness ? "/services" : "/blog"}>{isBusiness ? "Explore services" : "Read articles"}</a>
+  <div class="home-refresh">
+    <section class="hero home-hero" aria-labelledby="hero-heading">
+      <div class="hero-message">
+        <p class="eyebrow">Independent systems engineering</p>
+        <h1 id="hero-heading">Infrastructure that works.<br /><span>Automation that lasts.</span></h1>
+        <p class="hero-copy">{isBusiness ? 'Move your next IT project forward with practical engineering for Microsoft cloud, automation, and infrastructure.' : 'Hands-on projects and practical ideas in Microsoft cloud, automation, and infrastructure.'}</p>
+        <div class="actions"><a class="button primary" href={isBusiness ? '/services#inquiry' : '/projects'}>{isBusiness ? 'Discuss a project' : 'Explore projects'}</a><a class="text-link" href="/projects">See the work</a></div>
+        {isBusiness && <p class="home-availability">Weekdays after 5 PM Eastern · Weekends by arrangement</p>}
       </div>
-    </div>
-    <aside class="hero-aside" aria-label="Current focus">
-      <p><strong>Focus</strong></p>
-      <p>Microsoft 365 / Entra ID</p>
-      <p>Infrastructure / Virtualization</p>
-      <p>PowerShell / Automation</p>
-      <p>Identity / Security</p>
-    </aside>
-  </section>
-
-  {servicesConfig.acceptingProjects && <>
-    <section class="partner-strip" aria-label="Working with Young Systems"><span>For MSPs & businesses</span><span>Defined scope</span><span>Documented delivery</span><span>Practical handoff</span></section>
-    <section class="section" aria-labelledby="home-services-heading">
-      <div class="section-heading"><div><p class="eyebrow">Engineering services</p><h2 id="home-services-heading">{isLimitedAvailability ? 'Focused project support, planned around your schedule.' : 'The capacity to move your next project forward.'}</h2></div><p>Subcontract engineering for MSP delivery teams and direct project support for businesses. Start with the outcome you need; agree on the scope, responsibilities, and timing before implementation.</p></div>
-      <div class="services-grid">{services.map((service, index) => <article class="service-card"><span class="service-number">{String(index + 1).padStart(2, '0')}</span><h3>{service.title}</h3><p>{service.description}</p></article>)}</div>
-      <div class="actions"><a class="button" href="/services">Service details & project inquiries →</a></div>
+      <figure class="engineer-portrait">
+        <div class="portrait-frame"><img src="/images/profile/samuel-young-professional.jpg" alt="Samuel Young, systems engineer and founder of Young Systems" width="840" height="840" fetchpriority="high" /></div>
+        <figcaption><strong>Sam Young</strong><span>Systems Engineer · Founder</span><a href="/about">Meet your engineer</a></figcaption>
+      </figure>
     </section>
-    <section class="services-callout" aria-label="MSP partnerships"><div><p class="eyebrow">An extension of your delivery team</p><h2>White glove service. White label delivery.</h2><p>Offer attentive project delivery under your own brand. Young Systems works within your delivery process, follows your agreed client communication standards, and prepares documentation for your team to own. You retain the client relationship.</p></div><a class="button" href="/services#inquiry">Discuss a partnership</a></section>
-  </>}
-
-  <section class="section">
-    <div class="section-heading">
-      <div><p class="eyebrow">Selected work</p><h2>Built from real operational problems.</h2></div>
-      <p>Practical work across Microsoft cloud, networking, self-hosted infrastructure, and automation.</p>
-    </div>
-    <div class="grid">
-      {featuredProjects.map((project) => <ProjectCard project={project} />)}
-    </div>
-    <div class="actions"><a class="button" href="/projects">View all projects</a></div>
-  </section>
-
-  <section class="section">
-    <div class="section-heading">
-      <div><p class="eyebrow">Areas of practice</p><h2>Broad infrastructure experience, applied deliberately.</h2></div>
-    </div>
-    <div class="expertise-list">
-      <div class="expertise-item"><span class="expertise-number">01</span><div><h3>Microsoft cloud</h3><p>Microsoft 365, Exchange Online, SharePoint, OneDrive, Entra ID, and tenant migrations.</p></div></div>
-      <div class="expertise-item"><span class="expertise-number">02</span><div><h3>Automation</h3><p>PowerShell, Microsoft Graph, repeatable workflows, reporting, and operational guardrails.</p></div></div>
-      <div class="expertise-item"><span class="expertise-number">03</span><div><h3>Infrastructure</h3><p>Windows Server, virtualization, containers, networking, storage, and hybrid environments.</p></div></div>
-      <div class="expertise-item"><span class="expertise-number">04</span><div><h3>Identity & security</h3><p>Access design, identity governance, segmentation, compliance, and practical hardening.</p></div></div>
-    </div>
-  </section>
-
-  {posts.length > 0 && <section class="section latest-articles">
-    <div class="section-heading">
-      <div><p class="eyebrow">Latest articles</p><h2>Guides and lessons learned.</h2></div>
-      <p>Implementation notes and lessons learned from real systems.</p>
-    </div>
-    <div class="writing-list">
-      {posts.map((post) => <a class="writing-item" href={`/blog/${post.id}/`}>
-        <time datetime={getPublicationDate(post).toISOString()}>{formatEasternDateTime(getPublicationDate(post))}</time>
-        <div><h3>{post.data.title}</h3><p>{post.data.description}</p></div><span class="arrow" aria-hidden="true">↗</span>
-      </a>)}
-    </div>
-  </section>}
-  {socialPosts.length > 0 && <section class="section" aria-labelledby="social-heading">
-    <div class="section-heading"><div><p class="eyebrow">From LinkedIn</p><h2 id="social-heading">Latest updates.</h2></div><p>Practical notes on Microsoft cloud, automation, and infrastructure from Young Systems.</p></div>
-    <div class="social-grid">{socialPosts.slice(0, 3).map(post => <SocialPostCard post={post} compact />)}</div>
-    <div class="actions"><a class="button" href="/updates">View all updates</a></div>
-  </section>}
+    {servicesConfig.acceptingProjects && <>
+      <p class="home-intro">Engineering support for MSPs and businesses, from planning through handoff.</p>
+      <section class="section home-services" aria-labelledby="home-services-heading">
+        <div class="home-section-heading"><div><p class="eyebrow">How I can help</p><h2 id="home-services-heading">More capacity.<br />Less backlog.</h2></div><a class="text-link" href="/services">Explore all services</a></div>
+        <div class="home-service-grid">{serviceGroups.map(group => <a class="home-service" href="/services"><span class="service-icon"><ServiceIcon kind={group.kind} /></span><h3>{group.title}</h3><p>{group.text}</p><span class="service-detail-link">Explore services</span></a>)}</div>
+      </section>
+    </>}
+    <section class="section home-work" aria-labelledby="work-heading">
+      <div class="home-section-heading"><div><p class="eyebrow">Selected work</p><h2 id="work-heading">Built. Tested. Documented.</h2></div><a class="text-link" href="/projects">View all projects</a></div>
+      <div class="grid">{featuredProjects.map(project => <ProjectCard project={project} visual compact />)}</div>
+    </section>
+    {servicesConfig.acceptingProjects && <section class="section home-process" aria-labelledby="process-heading">
+      <div class="home-section-heading"><div><p class="eyebrow">Working together</p><h2 id="process-heading">A clear path to handoff.</h2></div><p>Your brand. Your client relationship.<br />Engineering support behind the scenes.</p></div>
+      <ol class="delivery-steps">
+        <li><span class="process-icon"><ServiceIcon kind="scope" /></span><h3>Scope</h3><p>Agree on the outcome, timing, and responsibilities.</p></li>
+        <li><span class="process-icon"><ServiceIcon kind="check" /></span><h3>Implement</h3><p>Build, test, and communicate along the way.</p></li>
+        <li><span class="process-icon"><ServiceIcon kind="handoff" /></span><h3>Hand over</h3><p>Leave your team with clear documentation and ownership.</p></li>
+      </ol>
+      <a class="text-link" href="/services#partnership">How MSP partnerships work</a>
+    </section>}
+    {posts.length > 0 && <section class="section home-reading" aria-labelledby="reading-heading">
+      <div class="home-section-heading"><div><p class="eyebrow">Field notes</p><h2 id="reading-heading">Lessons from the work.</h2></div><a class="text-link" href="/blog">All articles</a></div>
+      <div class="home-article-grid">{posts.map(post => <a class="home-article" href={`/blog/${post.id}/`}><p class="eyebrow">{post.data.category}</p><h3>{post.data.title}</h3><time datetime={getPublicationDate(post).toISOString()}>{dateLabel(getPublicationDate(post))}</time><span class="service-detail-link">Read article</span></a>)}</div>
+    </section>}
+    {socialPosts.length > 0 && <section class="section home-social" aria-labelledby="social-heading">
+      <div class="home-section-heading"><div><p class="eyebrow">From LinkedIn</p><h2 id="social-heading">A little more current.</h2></div><a class="text-link" href="/updates">All updates</a></div>
+      <div class="social-grid">{socialPosts.slice(0, 3).map(post => <SocialPostCard post={post} compact />)}</div>
+    </section>}
+    {servicesConfig.acceptingProjects && <section class="home-contact" aria-labelledby="contact-heading"><div><p class="eyebrow">Let's talk</p><h2 id="contact-heading">What’s on your project list?</h2><p>Project, block-hour, and hourly engineering support.</p></div><a class="button primary" href="/services#inquiry">Discuss a project</a></section>}
+  </div>
 </BaseLayout>

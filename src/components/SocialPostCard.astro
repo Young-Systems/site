@@ -17,7 +17,7 @@ function segments(text: string) {
   <h3>{title}</h3>
   {post.image && <img class="social-post-image" src={post.image.url} alt={post.image.alt} loading="lazy" decoding="async" referrerpolicy="no-referrer" />}
   {compact ? <>
-    <p class="social-post-excerpt">{excerpt.slice(0, 350)}{excerpt.length > 350 ? '…' : ''}</p>
+    <p class="social-post-excerpt">{excerpt.slice(0, 180)}{excerpt.length > 180 ? '…' : ''}</p>
     <a class="social-post-link" href={`/updates/#post-${post.id}`}>Read update<span class="sr-only">: {title}</span></a>
   </> : <div class="social-post-body">{paragraphs.map(paragraph => <p>{segments(paragraph).map(segment => segment.isLink ? <a href={segment.value} target="_blank" rel="noopener noreferrer">{segment.value}</a> : segment.value)}</p>)}</div>}
   <a class="social-post-link" href={post.url} target="_blank" rel="noopener noreferrer">View on LinkedIn<span class="sr-only">: {title}</span></a>
