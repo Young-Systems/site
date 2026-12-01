@@ -6,7 +6,7 @@ export const caseStudies = [
     role: 'Lead engineer',
     kind: 'cloud' as const,
     tags: ['Microsoft 365', 'Tenant migration', 'Acquisition'],
-    problem: 'An acquired company needed to move approximately 70 users into the parent company’s Microsoft 365 tenant.',
+    problem: 'For each client, we needed to determine what should move into the new tenant and how it should appear there. A licensed individual mailbox might belong as a shared mailbox or distribution list instead. In another case, a service account’s OneDrive held more than 2 TB of primary file storage that needed to move to a SharePoint site.',
     approach: 'As lead engineer, I led the migration into the destination tenant. The work brought the acquired company into the parent company’s Microsoft environment.',
     result: 'The acquired company was successfully migrated into the parent company’s Microsoft tenant with limited downtime.',
     highlights: [{ label: 'Scope', value: 'Approximately 70 users' }, { label: 'My role', value: 'Lead engineer' }, { label: 'Outcome', value: 'Migrated with limited downtime' }],
