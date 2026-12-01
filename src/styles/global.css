@@ -775,3 +775,31 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 @media (max-width: 700px) { .partner-responsibilities { grid-template-columns: 1fr; } }
 
 .partner-faq { max-width: 900px; }
+
+/* Case studies and the illustrative migration deliverable. */
+.case-context { color: var(--muted); font-size: 1rem; }
+.case-highlights { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin: 2rem 0 0; }
+.case-highlights > div { border-top: 2px solid #397fa6; padding: 1.25rem; background: #132638; border-radius: 8px; }
+.case-highlights dt { color: var(--muted); font-size: 1rem; }
+.case-highlights dd { margin: .5rem 0 0; font-size: 1.25rem; font-weight: 600; }
+.case-narrative { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem; }
+.case-narrative h2 { font-size: 1.75rem; }
+.case-narrative p:not(.eyebrow) { color: var(--muted); line-height: 1.8; }
+.case-result { grid-column: 1 / -1; border-left: 2px solid var(--accent-light); padding: 1.5rem; background: #17374d66; }
+.migration-flow, .integration-map { margin: 0; padding: 2rem; border: 1px solid #36576f; border-radius: 12px; background: linear-gradient(145deg,#132638,#0e1926); }
+.migration-flow figcaption, .integration-map figcaption { max-width: 48rem; margin-bottom: 2rem; }
+.migration-flow figcaption > p:last-child, .integration-map figcaption > p:last-child { color: var(--muted); font-size: 1rem; }
+.migration-stages { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.5rem; list-style: none; padding: 0; margin: 0; }
+.migration-stages li { min-width: 0; border-top: 2px solid #397fa6; padding-top: 1.25rem; }
+.migration-stages h4 { font-size: 1.25rem; margin: 1rem 0 .75rem; }
+.migration-stages p { color: var(--muted); font-size: 1rem; line-height: 1.7; }
+.migration-stages summary { cursor: pointer; color: var(--accent-light); font-size: 1rem; }
+.integration-platforms { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.integration-platforms span { padding: 1rem; border: 1px solid var(--line); border-radius: 8px; }
+.integration-engine { display: flex; flex-direction: column; align-items: center; gap: .5rem; text-align: center; margin: 1.5rem auto; padding: 1.5rem; border-block: 2px solid #397fa6; max-width: 30rem; }
+.integration-engine strong { color: var(--accent-light); font-size: 1.5rem; }
+.integration-engine span { color: var(--muted); }
+@media (max-width: 950px) { .migration-stages { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) { .case-highlights, .case-narrative, .migration-stages { grid-template-columns: 1fr; } .migration-flow, .integration-map { padding: 1.25rem; } }
+
+.home-work .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
