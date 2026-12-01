@@ -24,15 +24,15 @@ const dateLabel = (date: Date) => new Intl.DateTimeFormat('en-US', { month: 'sho
   <div class="home-refresh">
     <section class="hero home-hero" aria-labelledby="hero-heading">
       <div class="hero-message">
-        <p class="eyebrow">Independent systems engineering</p>
+        <p class="eyebrow">Independent infrastructure engineering</p>
         <h1 id="hero-heading">Infrastructure that works.<br /><span>Automation that lasts.</span></h1>
         <p class="hero-copy">{isBusiness ? 'Move your next IT project forward with practical engineering for Microsoft cloud, automation, and infrastructure.' : 'Hands-on projects and practical ideas in Microsoft cloud, automation, and infrastructure.'}</p>
         <div class="actions"><a class="button primary" href={isBusiness ? '/services#inquiry' : '/projects'}>{isBusiness ? 'Discuss a project' : 'Explore projects'}</a><a class="text-link" href="/projects">See the work</a></div>
         {isBusiness && <p class="home-availability">Weekdays after 5 PM Eastern · Weekends by arrangement</p>}
       </div>
       <figure class="engineer-portrait">
-        <div class="portrait-frame"><img src="/images/profile/samuel-young-professional.jpg" alt="Samuel Young, systems engineer and founder of Young Systems" width="840" height="840" fetchpriority="high" /></div>
-        <figcaption><strong>Sam Young</strong><span>Systems Engineer · Founder</span><a href="/about">Meet your engineer</a></figcaption>
+        <div class="portrait-frame"><img src="/images/profile/samuel-young-professional.jpg" alt="Samuel Young, principal engineer and founder of Young Systems" width="840" height="840" fetchpriority="high" /></div>
+        <figcaption><strong>Sam Young</strong><span>Principal Engineer · Founder</span><a href="/about">Meet your engineer</a></figcaption>
       </figure>
     </section>
     {servicesConfig.acceptingProjects && <>

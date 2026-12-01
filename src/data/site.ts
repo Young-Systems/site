@@ -13,7 +13,7 @@ export const siteDescription = isLimitedAvailability
   ? 'Young Systems provides scoped engineering services for MSPs and businesses, primarily on weekday evenings and weekends.'
   : isBusiness
   ? 'Young Systems provides migrations, automation, cloud, identity, systems administration, and integrations for MSPs and businesses.'
-  : 'Systems engineering, Microsoft cloud, infrastructure, and practical automation by Samuel Young.';
+  : 'Infrastructure engineering, Microsoft cloud, infrastructure, and practical automation by Samuel Young.';
 
 export const socialLinks = {
   companyLinkedIn: 'https://linkedin.com/company/young-systems',
