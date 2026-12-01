@@ -1,7 +1,6 @@
 export const projectCategories = {
-  enterprise: { title: 'Enterprise implemented', description: 'Solutions implemented in professional environments.' },
-  development: { title: 'Professional work in progress', description: 'Engineering initiatives listed as in progress, separate from completed implementations.' },
-  lab: { title: 'Lab tested', description: 'Personal lab environments and experiments used to explore and validate technical approaches.' },
+  professional: { title: 'Professional Projects', description: 'Work delivered or developed in business and client environments.' },
+  lab: { title: 'Lab & Exploration', description: 'Personal infrastructure, testing, and hands-on learning.' },
 } as const;
 export type ProjectCategory = keyof typeof projectCategories;
 
@@ -19,7 +18,7 @@ export interface Project {
 // Set featured to true to also display a project on the homepage.
 export const projects: Project[] = [
   {
-    category: 'development',
+    category: 'professional',
     title: 'Microsoft 365 Migration Toolkit',
     description: 'PowerShell-driven discovery, staging, validation, and remediation workflows for Microsoft 365 migration projects.',
     tags: ['PowerShell', 'Microsoft Graph', 'Exchange Online'],
@@ -27,7 +26,7 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    category: 'development',
+    category: 'professional',
     title: 'Identity and Access Management Improvements',
     description: 'By utilizing Graph, I am able to build a custom report to export current user and group membership. With this data, I work with department heads to confirm usage and standardize access provisions.',
     tags: ['Microsoft 365', 'Microsoft Graph', 'Entra ID'],
@@ -35,7 +34,7 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    category: 'development',
+    category: 'professional',
     title: 'Documentation Standardization',
     description: 'I am a part of an effort that would standardize documentation company-wide. This effort is in the early stages.',
     tags: ['Automation', 'Infrastructure', 'IT Glue'],
@@ -83,7 +82,7 @@ export const projects: Project[] = [
     featured: false,
   },
   {
-    category: 'enterprise',
+    category: 'professional',
     title: 'Implemented Azure Functions for Advanced Workflows',
     description: 'Leveraging Azure Function apps, I implemented more advanced workflows for AutoTask PSA, IT Glue, PagerDuty, and more.',
     tags: ['Automation', 'Infrastructure', 'Azure'],
@@ -91,7 +90,7 @@ export const projects: Project[] = [
     featured: false,
   },
   {
-    category: 'enterprise',
+    category: 'professional',
     title: 'Implemented Secret Management via IT Glue Flexible Assets',
     description: 'Utilizing IT Glue Flexible Assets, I implemented a secret management solution that included leveraging its API to retrieve secrets in a secure manner.',
     tags: ['Automation', 'Infrastructure', 'IT Glue'],
