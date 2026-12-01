@@ -1,0 +1,13 @@
+---
+import ServiceIcon from './ServiceIcon.astro';
+const stages = [
+  { title: 'Discovery', kind: 'scope' as const, text: 'Access the source tenant and gather the data needed to plan the migration.', detail: 'Establish the migration scope and identify the source information needed for staging.' },
+  { title: 'Staging', kind: 'cloud' as const, text: 'Create destination users, distribution lists, and SharePoint sites. Run delta synchronizations.', detail: 'Prepare the destination environment and synchronize changes ahead of the cutover window.' },
+  { title: 'Cutover', kind: 'check' as const, text: 'Run the final delta and complete the planned cutover activities.', detail: 'Coordinate the transition within the agreed delivery window and validate the result.' },
+  { title: 'Post-cutover', kind: 'handoff' as const, text: 'Work with users as needed after the move.', detail: 'Post-project support scope and arrangements are defined in the statement of work.' },
+];
+---
+<figure class="migration-flow">
+<figcaption><p class="eyebrow">Example delivery workflow</p><h3>A migration, from discovery to support.</h3><p>An illustrative flow based on my migration approach. Actual activities, deliverables, timing, and support are agreed in each statement of work.</p></figcaption>
+<ol class="migration-stages">{stages.map(stage => <li><span class="process-icon"><ServiceIcon kind={stage.kind} /></span><h4>{stage.title}</h4><p>{stage.text}</p><details><summary>What this stage covers</summary><p>{stage.detail}</p></details></li>)}</ol>
+</figure>

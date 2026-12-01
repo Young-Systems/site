@@ -20,11 +20,20 @@ export interface Project {
 export const projects: Project[] = [
   {
     category: 'professional',
+    title: 'Microsoft 365 Acquisition Migration',
+    description: 'Lead engineer for an approximately 70-user migration into a parent company’s Microsoft tenant, completed with limited downtime.',
+    tags: ['Microsoft 365', 'Tenant migration'],
+    status: 'Completed',
+    href: '/projects/microsoft-365-acquisition-migration',
+    featured: true,
+  },
+  {
+    category: 'professional',
     title: 'Microsoft 365 Migration Toolkit',
     description: 'PowerShell-driven discovery, staging, validation, and remediation workflows for Microsoft 365 migration projects.',
     tags: ['PowerShell', 'Microsoft Graph', 'Exchange Online'],
     status: 'In progress',
-    featured: true,
+    featured: false,
   },
   {
     category: 'professional',
@@ -33,7 +42,7 @@ export const projects: Project[] = [
     description: 'By utilizing Graph, I am able to build a custom report to export current user and group membership. With this data, I work with department heads to confirm usage and standardize access provisions.',
     tags: ['Microsoft 365', 'Microsoft Graph', 'Entra ID'],
     status: 'In progress',
-    featured: true,
+    featured: false,
   },
   {
     category: 'professional',
@@ -49,7 +58,7 @@ export const projects: Project[] = [
     description: 'Leveraging the free E5 trial plan for testing custom solutions and implementing best practices while studying Microsoft services.',
     tags: ['Microsoft 365', 'Microsoft Administration', 'Entra ID'],
     status: 'Operating',
-    featured: true,
+    featured: false,
   },
   {
     category: 'lab',
@@ -85,11 +94,12 @@ export const projects: Project[] = [
   },
   {
     category: 'professional',
-    title: 'Implemented Azure Functions for Advanced Workflows',
-    description: 'Leveraging Azure Function apps, I implemented more advanced workflows for AutoTask PSA, IT Glue, PagerDuty, and more.',
+    title: 'Azure Functions for MSP Integrations',
+    description: 'Primary engineer for Azure Functions integrations across Autotask, Datto RMM, and IT Glue, including custom workflows and PagerDuty notifications.',
     tags: ['Automation', 'Infrastructure', 'Azure'],
     status: 'Operating',
-    featured: false,
+    href: '/projects/azure-functions-msp-integrations',
+    featured: true,
   },
   {
     category: 'professional',

@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import MigrationFlow from '../../components/MigrationFlow.astro';
+import { caseStudies } from '../../data/caseStudies';
+export function getStaticPaths() { return caseStudies.map(study => ({ params: { slug: study.slug }, props: { study } })); }
+const { study } = Astro.props;
+---
+<BaseLayout title={`${study.title} | Young Systems`} description={study.summary}>
+<article class="case-study">
+<PageIntro eyebrow="Engineering experience" title={study.title} description={study.summary} kind={study.kind}><p class="case-context">A case study of Sam Young’s professional engineering experience. Client and employer identities are omitted.</p></PageIntro>
+<dl class="case-highlights">{study.highlights.map(item => <div><dt>{item.label}</dt><dd>{item.value}</dd></div>)}</dl>
+<section class="section case-narrative" aria-labelledby="case-problem"><div><p class="eyebrow">The need</p><h2 id="case-problem">The problem to solve.</h2><p>{study.problem}</p></div><div><p class="eyebrow">Hands-on engineering</p><h2>My contribution.</h2><p>{study.approach}</p></div><div class="case-result"><p class="eyebrow">The result</p><h2>What changed.</h2><p>{study.result}</p></div></section>
+{study.kind === 'cloud' ? <MigrationFlow /> : <figure class="integration-map"><figcaption><p class="eyebrow">Conceptual integration flow</p><h3>Custom logic between the tools.</h3><p>A simplified view of the platforms involved, rather than a production network diagram.</p></figcaption><div class="integration-platforms"><span>Autotask</span><span>Datto RMM</span><span>IT Glue</span></div><div class="integration-engine"><strong>Azure Functions</strong><span>Custom integration logic and workflows</span></div><div class="integration-platforms"><span>Custom Autotask workflows</span><span>PagerDuty notifications</span></div></figure>}
+<nav class="actions" aria-label="Case study navigation"><a class="button primary" href={`/services?inquiry=${study.kind === 'cloud' ? 'migration' : 'integrations'}#inquiry`}>Discuss similar work</a><a class="text-link" href="/projects">All projects</a></nav>
+</article>
+</BaseLayout>

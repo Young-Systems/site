@@ -730,3 +730,81 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .articles-refresh .writing-list { grid-template-columns: 1fr; }
   .about-quote { padding: 1.5rem; }
 }
+
+/* Transparent engagement pricing, using the shared visual language. */
+.pricing-refresh .section { padding: 4rem 0; }
+.pricing-refresh .actions { align-items: center; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+.pricing-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 1.75rem; border: 1px solid var(--line); border-top: 2px solid #397fa6; border-radius: 12px; background: linear-gradient(145deg,#132638,#0e1926); }
+.pricing-card > .text-link:last-child { margin-top: auto; }
+.pricing-card h3 { font-size: 1.5rem; line-height: 1.3; margin-bottom: 1rem; }
+.pricing-card p, .pricing-card li { font-size: 1rem; line-height: 1.75; color: var(--muted); }
+.pricing-card h4 { font-size: 1rem; font-weight: 600; margin: 1.5rem 0 .75rem; }
+.pricing-card ul { padding-left: 1.2rem; margin: 0 0 1.5rem; }
+.pricing-card li + li { margin-top: .6rem; }
+.pricing-rate, .pricing-card .pricing-rate { font-size: 2.75rem; font-weight: 600; line-height: 1.25; color: var(--accent-light); margin: 0 0 1.25rem; letter-spacing: -.035em; }
+.pricing-rate span { font-size: 1rem; font-weight: 400; color: var(--muted); letter-spacing: normal; }
+.pricing-card .pricing-rate-quote { font-size: 1.4rem; line-height: 1.5; letter-spacing: -.02em; }
+.milestone-explanation { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3rem; align-items: start; }
+.milestone-explanation p, .msp-pricing > p { color: var(--muted); font-size: 1rem; line-height: 1.8; }
+.milestone-example { padding: 1.75rem; border: 1px solid #36576f; border-radius: 12px; background: linear-gradient(145deg,#17374d,#102033); }
+.milestone-example h3 { font-size: 1.4rem; line-height: 1.4; }
+.milestone-example ol { padding-left: 1.25rem; }
+.milestone-example li { padding-left: .5rem; margin-bottom: 1.5rem; }
+.milestone-example li::marker { color: var(--accent-light); }
+.milestone-example li strong, .milestone-example li span { display: block; }
+.milestone-example li span { margin-top: .5rem; color: var(--muted); }
+.milestone-example > p:last-child { font-size: .875rem; margin-bottom: 0; }
+.msp-pricing > p { max-width: 58rem; }
+.msp-pricing .home-section-heading > .pricing-rate { color: var(--accent-light); font-size: 2.75rem; }
+.inquiry-response-note { padding: 1.25rem; border-left: 2px solid var(--accent-light); background: #17374d66; border-radius: 0 8px 8px 0; }
+.inquiry-response-note h3 { font-size: 1.125rem; line-height: 1.4; margin: 0 0 .75rem; }
+.inquiry-response-note p { font-size: 1rem; line-height: 1.7; margin: 0; }
+.inquiry-response-note p + p { margin-top: .75rem; }
+.inquiry-response-note a { color: var(--accent-light); overflow-wrap: anywhere; text-underline-offset: .2em; }
+@media (max-width: 950px) { .pricing-grid { grid-template-columns: 1fr; } }
+@media (max-width: 850px) { .milestone-explanation { grid-template-columns: 1fr; gap: 2rem; } }
+@media (max-width: 580px) { .pricing-refresh .section { padding: 3rem 0; } .pricing-card, .milestone-example { padding: 1.5rem; } }
+
+/* MSP partnership content follows the existing service-page visual language. */
+.partner-refresh .actions, .services-refresh .actions { align-items: center; }
+.partner-responsibilities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.partner-responsibilities article { padding: 1.75rem; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(145deg,#132638,#0e1926); }
+.partner-responsibilities li { margin: .75rem 0; color: var(--muted); }
+.partner-responsibilities ul { padding-left: 1.2rem; }
+@media (max-width: 700px) { .partner-responsibilities { grid-template-columns: 1fr; } }
+
+.partner-faq { max-width: 900px; margin-inline: auto; }
+
+/* Case studies and the illustrative migration deliverable. */
+.case-context { color: var(--muted); font-size: 1rem; }
+.case-highlights { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; margin: 2rem 0 0; }
+.case-highlights > div { border-top: 2px solid #397fa6; padding: 1.25rem; background: #132638; border-radius: 8px; }
+.case-highlights dt { color: var(--muted); font-size: 1rem; }
+.case-highlights dd { margin: .5rem 0 0; font-size: 1.25rem; font-weight: 600; }
+.case-narrative { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem; }
+.case-narrative h2 { font-size: 1.75rem; }
+.case-narrative p:not(.eyebrow) { color: var(--muted); line-height: 1.8; }
+.case-result { grid-column: 1 / -1; border-left: 2px solid var(--accent-light); padding: 1.5rem; background: #17374d66; }
+.migration-flow, .integration-map { margin: 0; padding: 2rem; border: 1px solid #36576f; border-radius: 12px; background: linear-gradient(145deg,#132638,#0e1926); }
+.migration-flow figcaption, .integration-map figcaption { max-width: 48rem; margin-bottom: 2rem; }
+.migration-flow figcaption > p:last-child, .integration-map figcaption > p:last-child { color: var(--muted); font-size: 1rem; }
+.migration-stages { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.5rem; list-style: none; padding: 0; margin: 0; }
+.migration-stages li { min-width: 0; border-top: 2px solid #397fa6; padding-top: 1.25rem; }
+.migration-stages h4 { font-size: 1.25rem; margin: 1rem 0 .75rem; }
+.migration-stages p { color: var(--muted); font-size: 1rem; line-height: 1.7; }
+.migration-stages summary { cursor: pointer; color: var(--accent-light); font-size: 1rem; }
+.integration-platforms { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.integration-platforms span { padding: 1rem; border: 1px solid var(--line); border-radius: 8px; }
+.integration-engine { display: flex; flex-direction: column; align-items: center; gap: .5rem; text-align: center; margin: 1.5rem auto; padding: 1.5rem; border-block: 2px solid #397fa6; max-width: 30rem; }
+.integration-engine strong { color: var(--accent-light); font-size: 1.5rem; }
+.integration-engine span { color: var(--muted); }
+@media (max-width: 950px) { .migration-stages { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 600px) { .case-highlights, .case-narrative, .migration-stages { grid-template-columns: 1fr; } .migration-flow, .integration-map { padding: 1.25rem; } }
+
+.home-work .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+
+.case-study > .actions { align-items: center; margin-bottom: 3rem; }
+:where(a, button, summary, input, select, textarea):focus-visible { outline: 2px solid var(--accent-light); outline-offset: 4px; }
+.partner-refresh .home-contact .actions { margin-top: 0; }
+@media (max-width: 600px) { .case-study .actions, .partner-refresh .actions { gap: 1rem; } .service-detail summary { min-height: 44px; } .integration-platforms span { overflow-wrap: anywhere; } }

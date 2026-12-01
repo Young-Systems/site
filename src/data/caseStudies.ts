@@ -1,0 +1,26 @@
+export const caseStudies = [
+  {
+    slug: 'microsoft-365-acquisition-migration',
+    title: 'Bringing 70 users into one Microsoft 365 tenant',
+    summary: 'Led the migration of an acquired company into its parent company’s Microsoft tenant, with limited downtime.',
+    role: 'Lead engineer',
+    kind: 'cloud' as const,
+    tags: ['Microsoft 365', 'Tenant migration', 'Acquisition'],
+    problem: 'For each client, we needed to determine what should move into the new tenant and how it should appear there. A licensed individual mailbox might belong as a shared mailbox or distribution list instead. In another case, a service account’s OneDrive held more than 2 TB of primary file storage that needed to move to a SharePoint site.',
+    approach: 'As lead engineer, I led the migration into the destination tenant. The work brought the acquired company into the parent company’s Microsoft environment.',
+    result: 'The acquired company was successfully migrated into the parent company’s Microsoft tenant with limited downtime.',
+    highlights: [{ label: 'Scope', value: 'Approximately 70 users' }, { label: 'My role', value: 'Lead engineer' }, { label: 'Outcome', value: 'Migrated with limited downtime' }],
+  },
+  {
+    slug: 'azure-functions-msp-integrations',
+    title: 'Connecting MSP tools with Azure Functions',
+    summary: 'Built custom workflows and integrations across Autotask, Datto RMM, IT Glue, and PagerDuty using Azure Functions.',
+    role: 'Primary engineer',
+    kind: 'automation' as const,
+    tags: ['Azure Functions', 'Automation', 'MSP integrations'],
+    problem: 'Identified use cases that needed custom workflows and integrations across MSP platforms.',
+    approach: 'As primary engineer, I launched an Azure Functions app and restricted inbound network access to approved public IP addresses associated with the platforms involved, including Autotask, IT Glue, and Azure. Additional systems were incorporated as needed.',
+    result: 'The implementation enabled custom solutions and integrations between Autotask, Datto RMM, and IT Glue, including custom Autotask workflows and PagerDuty notifications.',
+    highlights: [{ label: 'Platform', value: 'Azure Functions' }, { label: 'My role', value: 'Primary engineer' }, { label: 'Outcome', value: 'Custom workflows across MSP tools' }],
+  },
+];
