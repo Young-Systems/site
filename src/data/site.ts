@@ -19,3 +19,5 @@ export const socialLinks = {
   companyLinkedIn: 'https://linkedin.com/company/young-systems',
   personalLinkedIn: 'https://www.linkedin.com/in/cyber-syoung/',
 };
+
+export const introBookingUrl = 'https://bookings.cloud.microsoft/book/ProfessionalServices@youngsystemsco.onmicrosoft.com/s/8MjPb3Dvck6ikayTGGDDWA2?ismsaljsauthenabled';

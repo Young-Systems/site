@@ -803,3 +803,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 @media (max-width: 600px) { .case-highlights, .case-narrative, .migration-stages { grid-template-columns: 1fr; } .migration-flow, .integration-map { padding: 1.25rem; } }
 
 .home-work .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+
+.case-study > .actions { align-items: center; margin-bottom: 3rem; }
+:where(a, button, summary, input, select, textarea):focus-visible { outline: 2px solid var(--accent-light); outline-offset: 4px; }
+.partner-refresh .home-contact .actions { margin-top: 0; }
+@media (max-width: 600px) { .case-study .actions, .partner-refresh .actions { gap: 1rem; } .service-detail summary { min-height: 44px; } .integration-platforms span { overflow-wrap: anywhere; } }
