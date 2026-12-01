@@ -1,0 +1,14 @@
+---
+import ServiceIcon from './ServiceIcon.astro';
+import type { Project } from '../data/projects';
+const { project } = Astro.props as { project: Project };
+const kind = project.tags.some(tag => /PowerShell|Automation|Graph/.test(tag)) ? 'automation' : project.tags.some(tag => /Proxmox|VLAN|Network|Docker/.test(tag)) ? 'network' : 'cloud';
+---
+<div class:list={['project-visual', `project-visual-${kind}`]} aria-hidden="true">
+  <div class="visual-grid"></div>
+  <span class="visual-terminal"><i></i><i></i><i></i><b></b><b></b><b></b></span>
+  <span class="visual-connector"></span>
+  <span class="visual-core"><ServiceIcon kind={kind} /></span>
+  <span class="visual-connector"></span>
+  <span class="visual-result"><ServiceIcon kind={project.category === 'lab' ? 'network' : 'check'} /></span>
+</div>

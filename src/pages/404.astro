@@ -1,8 +1,9 @@
 ---
 import { isBusiness } from '../data/site';
+import PageIntro from '../components/PageIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Page not found | Young Systems" description="The requested page could not be found.">
-  <section class="hero"><div><p class="eyebrow">Error / 404</p><h1>This route ends here.</h1><p class="hero-copy">The page may have moved, or the address may be incomplete.</p><div class="actions"><a class="button primary" href="/">Return home</a><a class="button" href={isBusiness ? "/services" : "/projects"}>{isBusiness ? "Browse services" : "Browse projects"}</a></div></div></section>
+  <PageIntro eyebrow="Page not found / 404" title="This route ends here." description="The page may have moved, or the address may be incomplete." kind="network"><div class="actions"><a class="button primary" href="/">Return home</a><a class="text-link" href={isBusiness ? '/services' : '/projects'}>{isBusiness ? 'Browse services' : 'Browse projects'}</a></div></PageIntro>
 </BaseLayout>

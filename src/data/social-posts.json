@@ -1,0 +1,229 @@
+{
+  "updatedAt": "2026-12-01T01:05:22.378Z",
+  "posts": [
+    {
+      "id": "6b06d79e286553c59ff7fba8",
+      "text": "Calendar availability is an easy dependency to overlook when two Microsoft 365 tenants collaborate.\n\nAs Exchange Web Services (EWS) approaches retirement, Microsoft is moving cross-tenant free/busy information, MailTips and calendar sharing to the Microsoft 365 Cross-Tenant Access Policy.\n\nMicrosoft's November 24, 2026 update confirms that free/busy and MailTips rollout is complete in Worldwide and GCC environments. Calendar sharing is expected to finish rolling out in Worldwide environments on December 4. Government cloud rollout timelines differ.\n\nIf your business regularly shares calendar availability with a subsidiary or partner in another Microsoft 365 tenant, now is a good time to review:\n\n• Existing Exchange organization relationships and mailbox sharing policies.\n• Which calendar information needs to be shared, and with whom.\n• Whether both organizations are ready to transition and test sharing in each required direction.\n\nWait for the applicable rollout in both environments and validate the new configuration before retiring legacy settings. Hybrid and on-premises dependencies require separate consideration.\n\nWith Microsoft's final EWS shutdown scheduled for April 1, 2027, this is worth including in your Exchange Online administration and migration planning.\n\nMicrosoft's migration guidance:\nhttps://learn.microsoft.com/en-us/exchange/sharing/migrate-to-m365-xtap\n\n#Microsoft365 #ExchangeOnline\n\nNeed help reviewing cross-tenant collaboration settings or planning your Exchange Online transition? Reach out to Young Systems to start a conversation.\nhttps://www.young-systems.com/",
+      "publishedAt": "2026-11-30T17:06:39.908Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7533214927440879616",
+      "image": null
+    },
+    {
+      "id": "6b0727e5827512a7c4c9a8c0",
+      "text": "Not every monitoring alert needs its own service desk ticket.\n\nWhen integrating Datto RMM with Autotask PSA, there are opportunities to improve how alerts become actionable tickets.\n\nDatto RMM allows you to configure ticket grouping, priority mappings, queues, issue types and sub-issue types.\n\nConsider a few practical improvements:\n\n• Group recurring alerts for the same issue on the same device.\n• Route infrastructure alerts to the appropriate support queue.\n• Align monitoring priorities with their actual business impact.\n• Associate monitored devices with their corresponding Autotask configuration items.\n\nBe careful when grouping unrelated issues. Reducing ticket volume should not come at the expense of visibility into legitimate problems.\n\nThe goal is to give technicians better information and reduce unnecessary administrative work, allowing them to spend more time resolving issues.\n\nDocumentation:\nhttps://rmm.datto.com/help/en/Content/2SETUP/Integrations/AutotaskIntegration.htm\n\n#MSP #Autotask #DattoRMM\n\nLooking to improve your MSP's monitoring and ticketing workflows? Reach out to Young Systems to discuss scoped project work or block-hour engineering support.\nhttps://www.young-systems.com/",
+      "publishedAt": "2026-11-30T13:03:57.585Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7533153849210220545",
+      "image": null
+    },
+    {
+      "id": "6aee4ac3229bf05daf104cfa",
+      "text": "If you’re evaluating Pi-hole for a small network, decide what you want its logs to retain before you need them for troubleshooting.\n\nPi-hole provides DNS-based filtering and visibility into DNS requests. Its privacy settings can hide queried domains, client details, or more of the recorded activity.\n\nThat creates a practical tradeoff.\n\nDetailed records can help investigate why a business application stopped resolving a domain. They can also reveal information about device activity that needs careful handling.\n\nBefore a pilot, agree on:\n\n- What information is needed for troubleshooting.\n- Who can access the administration interface and logs.\n- How long records should be retained.\n- Who handles filtering exceptions and ongoing maintenance.\n\nPi-hole’s documentation also notes that details hidden by a privacy setting cannot be recovered later by reducing that setting.\n\nDNS filtering is one part of a network design. It does not replace endpoint protection, access controls or a recovery plan.\n\nPi-hole overview:\nhttps://pi-hole.net/\n\nPrivacy-setting documentation:\nhttps://lnkd.in/gvszAbEY\n\n#OpenSource #ITOperations\n\nIf you’re planning infrastructure changes, reach out to Young Systems to discuss discovery and operational requirements.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-29T13:03:03.013Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7532791231731515392",
+      "image": null
+    },
+    {
+      "id": "6b00aa97e3772ee0cf63f3f6",
+      "text": "Before moving a deeply nested file share into SharePoint, test the longest file paths in the destination your users will actually use.\n\nA folder structure that works on the source server can behave differently after migration. The destination site, library and local sync folder all affect the paths people work with.\n\nMicrosoft documents a 400-character limit for the entire decoded file path in SharePoint and OneDrive cloud storage. Desktop applications and operating systems can impose additional limits.\n\nInclude representative long paths in the pilot. Have users open, edit, save and rename those files through their normal applications, including synced folders where those are part of the plan.\n\nIf changes are needed, agree on shorter folder names or a shallower structure with the people who own the content. Check links and workflows that depend on the existing locations before applying bulk changes.\n\nThat gives the migration team a specific test to complete before cutover and gives users a chance to validate how their files will work afterward.\n\nMicrosoft’s path-length guidance:\nhttps://lnkd.in/g_zpe_5B\n\nPlanning a SharePoint or OneDrive migration? Reach out to Young Systems to discuss discovery, destination structure and pilot testing.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-28T13:03:35.822Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7532428980285607936",
+      "image": null
+    },
+    {
+      "id": "6af74903f27e6d8921455d93",
+      "text": "If you maintain a Microsoft 365 user inventory with PowerShell, decide how the report should recover if a sync stops halfway through.\n\nMicrosoft Graph supports delta queries for users. After an initial sync, the job can use the saved delta link to request changes since its last completed round. That’s useful when maintaining a local inventory for migration planning or recurring reporting.\n\nSave the new delta link only after the job has applied the full round of changes. If it stops before then, the next run can start from the last completed checkpoint. Design the job to handle changes it has already applied, and give it a way to rebuild the inventory if Graph requires a fresh sync.\n\nTest that recovery path before anyone relies on the report. An interrupted run is much easier to handle when the job can tell which data it finished processing.\n\nMicrosoft’s Graph delta query guidance\nhttps://lnkd.in/gsZG3baz\n\n#MicrosoftGraph #PowerShell\n\nIf you’re building a recurring Microsoft 365 report or improving an existing one, reach out to Young Systems to discuss automation development and scoped maintenance.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-27T13:07:12.463Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7532067503305490433",
+      "image": null
+    },
+    {
+      "id": "6afb6c559c7c07cbc850ed2d",
+      "text": "Before enforcing a new Conditional Access policy, verify that your team can still administer Microsoft Entra if normal admin sign-ins are blocked.\n\nA policy that requires a compliant device can make sense for day-to-day administration. If the devices your admins rely on are unavailable, your emergency access accounts need a sign-in path that still works.\n\nMicrosoft recommends excluding dedicated emergency access accounts from Conditional Access policies that block or restrict sign-in. Verify those exclusions, then test the recovery process before enforcing the policy. Confirm that an authorized person can retrieve the credentials, sign in, and reach the admin controls they would need during an incident.\n\nSet up alerts for emergency account sign-ins and make sure someone knows how to respond. Record when access was last tested and who is responsible for testing it again.\n\nMicrosoft’s guidance on emergency access accounts\nhttps://lnkd.in/dpHbCYCq\n\n#MicrosoftEntra #ConditionalAccess\n\nIf you’re preparing to enforce Conditional Access policies, reach out to Young Systems to discuss policy testing and emergency access planning.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-26T13:06:23.017Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7531704907972661248",
+      "image": null
+    },
+    {
+      "id": "6ae92ff67996caf141c0f9e9",
+      "text": "Before estimating a Microsoft 365 tenant migration, get specific about the devices.\n\n“Connected to Microsoft 365” leaves several questions unanswered.\n\nMicrosoft Entra registration, Entra join, and hybrid join are different device identity methods. They can coexist within the same organization.\n\nFor planning purposes, record:\n\n- The current device identity state.\n- How employees sign in to Windows.\n- Whether the device is enrolled in management.\n- Which applications and access policies depend on that setup.\n- The intended state after the migration.\n\nThose answers help define the transition work and the support users may need.\n\nDevice discovery belongs near the beginning of the project, while there is still time to test the approach and set realistic expectations.\n\nMicrosoft’s device identity overview:\nhttps://lnkd.in/g59ijXXZ\n\n#Microsoft365 #CloudMigration\n\nPlanning a tenant migration with devices in scope? Reach out to Young Systems to discuss discovery and transition planning.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-25T13:05:22.144Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7531342264170815488",
+      "image": null
+    },
+    {
+      "id": "6ae930936f053cdb90b33e24",
+      "text": "I’ve deployed PagerDuty using its API to trigger notifications from RMM and ticketing alerts.\n\nFor a small IT team, that can provide a useful path from “the system generated an alert” to “the person responsible knows they need to respond.”\n\nPagerDuty’s Free plan is worth evaluating for SMBs and small MSPs with straightforward requirements. It currently includes:\n\n- Up to five users.\n- One on-call schedule.\n- One escalation policy.\n- Email and push notifications.\n- 100 combined SMS and phone notifications per month.\n\nThat allowance counts notifications, not incidents. Repeated notifications and contacting multiple responders can consume it faster.\n\nThe integration needs clear rules: which RMM conditions or tickets warrant paging, who receives them, and what happens if nobody acknowledges the incident.\n\nSending every warning to someone’s phone makes it harder to distinguish the issues that need immediate attention.\n\nFor MSPs, check whether the single schedule and escalation policy fit your customer commitments. More complex response arrangements may require a paid plan.\n\nCurrent plan details:\nhttps://lnkd.in/gjRDGDkj\n\n#MSP #ITAutomation\n\nLooking to connect critical RMM or ticket alerts to a defined response process? Reach out to Young Systems to discuss your integration needs.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-24T13:06:04.829Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7530980055817052160",
+      "image": null
+    },
+    {
+      "id": "6af748fb4d5a2b44bea0f2f0",
+      "text": "When someone leaves, decide who owns the work they kept in OneDrive before deleting their Microsoft 365 account.\n\nA project tracker might be shared with the whole team and still live in one employee’s OneDrive. After that employee leaves, the team may need to keep updating it, change who can access it, or refer to it months later.\n\nHave the manager identify the files the business needs and name someone to take responsibility for them. Where appropriate, move active team files to a team-owned SharePoint library and verify that the people doing the work can open them from the new location. Check your organization’s retention requirements before moving or deleting content.\n\nMicrosoft’s standard retention period for a deleted user’s OneDrive starts when the account is deleted. Check your tenant’s settings before relying on that window for a handoff.\n\nMicrosoft’s OneDrive retention and deletion guidance\nhttps://lnkd.in/dywkHxdu\n\n#Microsoft365 #SharePoint\n\nIf you’re updating an offboarding checklist or planning a file handoff, reach out to Young Systems to discuss how your team manages access and ownership.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-23T13:04:26.358Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7530617253348773888",
+      "image": null
+    },
+    {
+      "id": "6af5ffa0740fc9765f9f112f",
+      "text": "A technician may need to check firewall status during a support call. Before assigning access, test what the role actually lets them do.\n\nOPNsense Community Edition 26.7.9 adds authority labels to the privilege picker and user overview. The labels help explain the level of access behind a permission. OPNsense points out that even a narrowly named permission can invoke a service that performs administrative work as root.\n\nIf you’re reviewing delegated access after the upgrade, start with one role. Write down what the technician needs to do, sign in with a separate test account that has the same permissions, and check that the required tasks work. Then verify that actions outside the role, such as changing firewall rules, are unavailable. Document any exceptions so the next person reviewing the role knows why they exist.\n\nOPNsense Community Edition 26.7.9 release notes, November 11, 2026\nhttps://lnkd.in/g37YUnJq\n\n#OPNsense #ITOperations\n\nIf you’re documenting delegated access or planning an infrastructure handoff, reach out to Young Systems to discuss the roles and validation steps your team needs.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-22T13:03:29.643Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7530254628307750912",
+      "image": null
+    },
+    {
+      "id": "6af5ff99912fecb48ce384bc",
+      "text": "If a scheduled PowerShell job depends on a signed script, include that job in your November Windows Server patch pilot.\n\nMicrosoft’s November 10 updates for Windows Server 2022 and 2025 tighten how Windows PowerShell validates script encoding during signing and verification. A script containing invalid UTF-8 can fail signature validation even if it passed before.\n\nAfter patching a pilot server, pick a few signed scripts your team relies on. Verify their signatures, then run them through the scheduler or management tool that normally launches them. That second check tells you whether the job still works under its usual account and execution policy.\n\nFor affected scripts, Microsoft recommends saving the file as valid UTF-8 with a byte order mark (BOM), then signing it again. Retest the signed copy before rolling it out.\n\nMicrosoft’s November 10 release notes\nWindows Server 2022: https://lnkd.in/gfYYtXSw\nWindows Server 2025: https://lnkd.in/gWS6n3m2\n\n#PowerShell #WindowsServer\n\nIf your team relies on signed scripts for day-to-day operations, reach out to Young Systems to discuss patch testing and automation maintenance.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-21T13:03:36.939Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7529892272021372928",
+      "image": null
+    },
+    {
+      "id": "6af748f222cd418aa2de9df5",
+      "text": "If your Intune update ring gives the help desk five days to test a Windows update, check whether an Autopatch quality update policy targets the same devices.\n\nMicrosoft’s November 12 guidance explains what happens when those policies overlap. If the update ring has a five-day deferral and the quality update policy automatically approves the update with a two-day deferral, eligible devices can be offered the update after two days.\n\nThat can shorten the time your team has to test a line-of-business app before the update reaches more employees. Before assigning the quality update policy broadly, check which devices it targets and verify the offer timing on a pilot group. Track installation and restart behavior separately so you know when users will actually be affected.\n\nMicrosoft’s November 12 Autopatch guidance\nhttps://lnkd.in/gdPShvKc\n\n#Intune #WindowsAutopatch\n\nIf you’re reviewing Intune update policies or planning a Windows rollout, reach out to Young Systems to discuss your pilot and deployment requirements.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-20T13:04:38.331Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7529530142365245440",
+      "image": null
+    },
+    {
+      "id": "6ae92fe85d11dd638e96d7db",
+      "text": "A Microsoft 365 report can finish without an error and still leave records out.\n\nWhen retrieving collections through Microsoft Graph, results may arrive across multiple pages. Reading only the first response can produce an incomplete inventory.\n\nFor raw API requests, the @odata.nextLink value points to the next page. The retrieval needs to continue until no next-page link remains. SDKs and PowerShell commands have their own supported paging options.\n\nThis matters when the report informs licensing decisions, access reviews, or migration scope.\n\nA useful validation step is to compare the output with an independent expected count and investigate differences before acting on the report.\n\n“No errors” and “complete results” are separate checks.\n\nMicrosoft’s paging guidance:\nhttps://lnkd.in/gJ7xnz78\n\n#MicrosoftGraph #PowerShell\n\nNeed trustworthy Microsoft 365 reporting? Reach out to Young Systems to discuss your reporting and automation requirements.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-19T13:04:54.193Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7529167820593545217",
+      "image": null
+    },
+    {
+      "id": "6ae92fc1186a5afbce75514a",
+      "text": "An address like info@ or accounts@ may need several people answering messages. That doesn’t mean everyone needs the same password.\n\nMicrosoft 365 shared mailboxes let authorized employees access a common mailbox through their own accounts. Microsoft recommends blocking direct sign-in to the shared mailbox account.\n\nThat makes access easier to manage when someone joins the team, changes responsibilities, or leaves.\n\nLicensing still needs a check. Shared mailboxes can hold up to 50 GB without a separate mailbox license, but larger mailboxes and certain advanced features require additional licensing. The people accessing them need licensed Exchange Online mailboxes.\n\nA departmental address deserves a deliberate access setup.\n\nMicrosoft’s guidance:\nhttps://lnkd.in/gHnzDrGC\n\n#Microsoft365 #ExchangeOnline\n\nWant to review how your team accesses shared email? Contact Young Systems to discuss your mailbox configuration.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-18T13:04:51.183Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7528805420069474304",
+      "image": null
+    },
+    {
+      "id": "6aee4abb229bf05daf104a98",
+      "text": "When external sharing fails in SharePoint, check more than the setting on the individual site.\n\nMicrosoft 365 has organization-level sharing controls, and individual sites can use more restrictive settings. A site cannot simply override the organization’s sharing limit.\n\nThat matters when one project team needs to collaborate with a supplier while another handles information that should stay internal.\n\nBefore changing settings, establish:\n\n- What needs to be shared.\n- Who should receive access.\n- Whether access is needed to a document, folder or site.\n- Who will review that access when the project ends.\n\nThen check the relevant organization and site settings together. For sites connected to Teams or Microsoft 365 Groups, those collaboration settings also deserve a review.\n\nStart with the intended collaboration, then configure and test the access needed to support it.\n\nMicrosoft’s sharing guidance:\nhttps://lnkd.in/g4XpVQhG\n\n#Microsoft365 #SharePoint\n\nNeed help reviewing SharePoint collaboration or preparing for a migration? Contact Young Systems to discuss your sharing requirements.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-17T13:05:14.527Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7528443130031886337",
+      "image": null
+    },
+    {
+      "id": "6aee4ab3a7751de7c9acbcbd",
+      "text": "An offboarding checklist should include how access ends in the applications someone uses.\n\nDisabling an account is an important step. Existing sessions and applications that maintain their own sessions can require additional attention.\n\nMicrosoft’s guidance explains that access revocation can involve several steps, with a period between starting the process and access actually ending.\n\nFor a business, that means the checklist needs to answer:\n\n- Which systems use Microsoft Entra sign-in?\n- Which applications maintain separate accounts or sessions?\n- Who removes access in those systems?\n- How will completion be verified?\n\nA useful handoff records what was disabled, what was revoked, and which application owners still need to act.\n\nAutomation can make those steps more consistent. It still needs an accurate inventory and a way to identify exceptions.\n\nMicrosoft’s access-revocation guidance:\nhttps://lnkd.in/ecMc3smD\n\n#MicrosoftEntra #ITOperations\n\nNeed help reviewing onboarding and offboarding workflows? Reach out to Young Systems to discuss your identity lifecycle requirements.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-16T13:04:44.085Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7528080613044572160",
+      "image": null
+    },
+    {
+      "id": "6ae92df70d3397810d02bbc7",
+      "text": "Before enforcing a new Microsoft Entra Conditional Access policy, check what it would do to the people using your systems.\n\nReport-only mode evaluates most Conditional Access policies during sign-ins without enforcing their access controls. Administrators can review those results in the sign-in logs before enabling the policy.\n\nThat creates an opportunity to catch unexpected effects on users, applications, and devices.\n\nKeep existing protections active while evaluating the proposed change. Also check the limitations: some device-compliance policies can still trigger certificate-selection prompts on certain platforms.\n\nTesting should include reviewing real sign-in results and deciding what needs to change before enforcement.\n\nMicrosoft’s explanation:\nhttps://lnkd.in/eu8a4Ek5\n\n#EntraID #IdentityManagement\n\nPlanning changes to your Microsoft 365 access policies? Contact Young Systems to discuss a configuration review and rollout plan.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-15T13:02:52.015Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7527717755999965184",
+      "image": null
+    },
+    {
+      "id": "6ae92df05d11dd638e966850",
+      "text": "When reviewing Microsoft 365 email, remember the systems sending messages in the background: scanners, business applications, monitoring tools, and scheduled jobs.\n\nMicrosoft’s published timeline says SMTP AUTH Basic Authentication will be disabled by default for existing Exchange Online tenants at the end of December 2026. Administrators will still be able to re-enable it if needed. This milestone is not its final removal.\n\nThe useful preparation starts with an inventory:\n\n- Which systems send email?\n- How do they authenticate?\n- Who owns their configuration?\n- What replacement method does each vendor support?\n- How will you test delivery before changing production?\n\nA working mailbox does not tell you whether every application sending through it is ready.\n\nMicrosoft’s timeline:\nhttps://lnkd.in/gN__cYNj\n\n#Microsoft365 #ExchangeOnline\n\nNeed help reviewing your Microsoft 365 email integrations? Reach out to Young Systems to discuss your environment.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-14T13:03:27.244Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7527355516499668992",
+      "image": null
+    },
+    {
+      "id": "6add6e340e9f0eb6b2d31c2a",
+      "text": "I’m currently available for contract project work through Young Systems.\n\nIf your team needs support with Microsoft 365, Entra ID, Intune, PowerShell, or Windows infrastructure, I’d welcome the opportunity to talk.\n\nI work directly with businesses and provide subcontract engineering support for MSPs under their brand.\n\nHave something coming up? Send me a message. If someone in your network needs this kind of support, an introduction would be appreciated.\n\nhttps://young-systems.com\n\n#OpenForBusiness #MSP #ITConsulting",
+      "publishedAt": "2026-11-13T13:05:41.549Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7526993689949257729",
+      "image": null
+    },
+    {
+      "id": "6add6e25496eb132910915c5",
+      "text": "Does your business need technical help with a specific project?\n\nYoung Systems works with businesses on Microsoft 365 administration and migrations, device management, identity and access, PowerShell automation, and Windows systems.\n\nI can coordinate with your existing IT staff or provider to define the work, carry it out, and document the result.\n\nTell me what you’re trying to accomplish, and we can discuss where I can help.\n\nhttps://young-systems.com\n\n#BusinessIT #ITConsulting #Microsoft365",
+      "publishedAt": "2026-11-12T13:04:48.314Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7526631081513504768",
+      "image": null
+    },
+    {
+      "id": "6af315966202102f59c13cd4",
+      "text": "A phone number on an employee’s Microsoft 365 profile does not necessarily mean they’re ready to reset their password.\n\nMicrosoft’s published guidance says that, starting November 9, 2026, Entra self-service password reset requires explicitly registered authentication methods. Phone numbers and email addresses stored only as directory properties no longer qualify.\n\nFor IT teams, the practical check is registration readiness:\n\n- Have users registered the methods your organization permits?\n- Can they complete the password-reset process?\n- Does the help desk have a recovery process for users who cannot?\n\nCheck your tenant’s rollout notices and test with representative accounts before assuming everyone is ready.\n\nThis is also worth including in onboarding. Recording contact information and establishing a usable recovery method are separate steps.\n\nMicrosoft’s guidance:\nhttps://lnkd.in/efB3WZkz\n\n#MicrosoftEntra #IdentityManagement\n\nNeed help reviewing authentication registration and identity workflows? Reach out to Young Systems to discuss your environment.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-11T13:04:10.614Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7526268534797127680",
+      "image": null
+    },
+    {
+      "id": "6add6e16a54a88ff6797de7c",
+      "text": "When an IT project is finished, the team supporting it should understand what changed and how to manage it.\n\nThat’s why documentation and handoff are part of how I approach project work at Young Systems.\n\nWhether I’m working on a migration, an automation workflow, or a systems configuration, the goal is to leave your team prepared to take ownership.\n\nNeed project engineering support? Let’s connect.\n\nhttps://young-systems.com\n\n#ITDocumentation #SystemsAdministration #MSP",
+      "publishedAt": "2026-11-10T13:04:55.822Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7525906337009094656",
+      "image": null
+    },
+    {
+      "id": "6add6e0438e72972ea6ea1b9",
+      "text": "For anyone new to my network, I’m Sam, the systems engineer behind Young Systems.\n\nMy work focuses on Microsoft 365, identity management, PowerShell automation, endpoint management, and Windows infrastructure.\n\nI enjoy finding the manual steps and technical obstacles that slow a team down, then building a practical way forward.\n\nI’m available for contract projects with businesses and MSPs. Feel free to connect or reach out about upcoming work.\n\nhttps://young-systems.com\n\n#SystemsEngineering #ITConsulting #Microsoft365",
+      "publishedAt": "2026-11-09T13:03:52.725Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7525543683685912577",
+      "image": null
+    },
+    {
+      "id": "6add6df39b7d1a7a9ee21349",
+      "text": "Setting up Intune or improving an existing environment?\n\nYoung Systems can help with device enrollment, configuration policies, compliance settings, and deployment planning.\n\nI’ve built an Intune environment from the ground up, and I bring that hands-on experience to projects for businesses and MSPs.\n\nLet’s discuss your devices, your requirements, and what needs to happen next.\n\nhttps://young-systems.com\n\n#MicrosoftIntune #EndpointManagement #ITServices",
+      "publishedAt": "2026-11-08T13:03:29.595Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7525181199569354752",
+      "image": null
+    },
+    {
+      "id": "6add6ddfe66871645cc020ed",
+      "text": "As a business grows, access can become harder to manage.\n\nNew hires need the right permissions. Role changes need follow-through. Departing users need access removed.\n\nYoung Systems helps with Entra ID administration, Conditional Access configuration, group management, and identity lifecycle automation.\n\nIf your team needs help improving how access is managed, message me to discuss the scope.\n\nhttps://young-systems.com\n\n#EntraID #IdentityManagement #PowerShell",
+      "publishedAt": "2026-11-07T13:03:27.873Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7524818804607131648",
+      "image": null
+    },
+    {
+      "id": "6aeb3a74bf0b7294966798ac",
+      "text": "When evaluating a self-hosted tool, include the work required to keep it running through future upgrades.\n\nNetBird provides a useful example.\n\nNetBird v0.82.0, released October 29, removes MySQL support for the management server. A management server configured to use MySQL will refuse to start on this version.\n\nFor affected self-hosted deployments, the release notes instruct administrators to migrate to PostgreSQL while still on v0.81.x, using the migration tool from v0.81.5, before upgrading. The tool is no longer included in v0.82.0.\n\nFor a small IT team or MSP, the planning questions extend beyond installing the update:\n\n- Who owns the database and application backups?\n- What downtime needs to be coordinated?\n- How will configuration and access be validated afterward?\n- What is the rollback plan if validation fails?\n\nThis requirement applies to self-hosted management deployments using MySQL.\n\nOpen-source options deserve consideration alongside a realistic maintenance plan.\n\nNetBird v0.82.0 release notes:\nhttps://lnkd.in/g9fYb3Rq\n\nMigration guidance:\nhttps://lnkd.in/gXDk2tW7\n\n#OpenSource #ITOperations #MSP\n\nEvaluating self-hosted infrastructure for your business? Reach out to Young Systems to discuss the operational requirements and tradeoffs.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-06T13:02:52.572Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7524456269311631360",
+      "image": null
+    },
+    {
+      "id": "6aeb3a838e3da7e721467403",
+      "text": "If your Microsoft Entra environment uses the preview memberOf operator, check those configurations now.\n\nMicrosoft states that after November 3, 2026, affected dynamic groups, dynamic administrative units, and entitlement-management auto-assignment policies stop updating and retain their last known state.\n\nThe practical concern is stale membership. A group may still contain users and look populated while no longer reflecting changes in the source groups.\n\nThat can affect access, Conditional Access targeting, licensing, and access-package assignments.\n\nA useful review starts with:\n\n- Identifying configurations that use memberOf.\n- Checking which applications and policies depend on them.\n- Replacing the rules with supported logic or an appropriate assignment method.\n- Validating membership and downstream access afterward.\n\nThis retirement concerns the preview memberOf operator. Other supported dynamic membership rules are not being retired by this change.\n\nMicrosoft’s guidance:\nhttps://lnkd.in/exjJrPDa\n\n#MicrosoftEntra #IdentityManagement\n\nNeed help reviewing your identity workflows and group configurations? Contact Young Systems to discuss your environment.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-05T13:02:43.825Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7524093842430754816",
+      "image": null
+    },
+    {
+      "id": "6ae9d210beaa26e1a08d8efd",
+      "text": "Microsoft’s latest Entra announcement is worth a look if your business is reviewing remote access.\n\nStarting November 2, Microsoft Entra Global Secure Access brings Private Access and Internet Access together as a unified offering. The individual products remain available separately.\n\nFor IT teams, the useful question is whether the offering fits the access problems they need to solve.\n\nBefore evaluating a change, establish:\n\n- Which private applications employees need to reach.\n- Which internet and SaaS traffic needs protection.\n- Which users and devices are in scope.\n- What your existing licenses cover and what requires additional licensing.\n- How a pilot would validate access before a wider rollout.\n\nA licensing bundle can simplify purchasing decisions. Application requirements, device support, and access policies still need careful planning.\n\nMicrosoft’s announcement:\nhttps://lnkd.in/gUe62zqc\n\n#MicrosoftEntra #IdentityManagement\n\nReviewing how employees access your business systems? Reach out to Young Systems to discuss your identity and access requirements.\nhttps://lnkd.in/gBrM769w",
+      "publishedAt": "2026-11-04T13:03:01.378Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7523731529106161665",
+      "image": null
+    },
+    {
+      "id": "6add6dd091ed3f4c3c1fbcbd",
+      "text": "A Microsoft 365 migration reaches well beyond moving mailboxes.\n\nUser access, devices, OneDrive, SharePoint, Teams, and the handoff to support all need attention.\n\nYoung Systems provides migration project support from discovery and preparation through cutover and follow-up. My experience includes tenant-to-tenant migrations and Google Workspace to Microsoft 365 transitions.\n\nPlanning a move? I’m available for contract project work.\n\nhttps://young-systems.com \n\n#Microsoft365 #CloudMigration #ITConsulting",
+      "publishedAt": "2026-11-02T13:04:08.021Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7523007033898414080",
+      "image": null
+    },
+    {
+      "id": "6add6d9f9b7d1a7a9ee20b74",
+      "text": "Creating accounts. Assigning licenses. Updating groups. Repeating the same administrative steps.\n\nThose tasks add up.\n\nI build PowerShell automation to help teams handle recurring work more consistently and spend less time on manual administration.\n\nThrough Young Systems, I can help with Microsoft 365 and Active Directory provisioning, bulk changes, and identity lifecycle workflows.\n\nHave a process you’re tired of doing manually? Let’s talk.\n\nhttps://young-systems.com \n\n#PowerShell #Automation #Microsoft365",
+      "publishedAt": "2026-10-30T12:03:32.888Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7521904622953828354",
+      "image": null
+    },
+    {
+      "id": "6add6d86619c5998ff55f837",
+      "text": "MSP owners and service managers: need additional engineering capacity for an upcoming project?\n\nThrough Young Systems, I offer subcontract support for migrations, automation, identity, endpoint management, and systems administration.\n\nI can work under your brand, coordinate with your team, and document the work so your technicians can support it afterward.\n\nIf you have a project coming up, I’d welcome a conversation.\n\nhttps://young-systems.com\n\n#MSP #ITServices #SystemsEngineering",
+      "publishedAt": "2026-10-28T12:03:09.506Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7521179748991934466",
+      "image": null
+    },
+    {
+      "id": "6add6d5fd52175b95f478c11",
+      "text": "Need an extra set of hands for an IT project?\n\nThrough Young Systems, I help MSPs and businesses tackle:\n\n• Microsoft 365 migrations and administration\n• PowerShell automation\n• Entra ID and identity management\n• Intune deployment and endpoint management\n• Windows Server and Active Directory support\n\nFor MSPs, I’m available as a subcontractor working under your brand, with clear documentation and a smooth handoff. For businesses, I can work directly with your team to deliver the project.\n\nI’m currently available for contract projects. If you have work coming up or know a team that could use support, let’s connect.\n\nhttps://young-systems.com\n\n#Microsoft365 #PowerShell #MSP #ITConsulting #IdentityManagement",
+      "publishedAt": "2026-10-26T12:02:03.298Z",
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7520454695606214656",
+      "image": null
+    }
+  ]
+}

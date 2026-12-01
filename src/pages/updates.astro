@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialPostCard from '../components/SocialPostCard.astro';
+import ServiceIcon from '../components/ServiceIcon.astro';
+import { socialPosts } from '../data/social';
+import { socialLinks } from '../data/site';
+---
+<BaseLayout title="Updates | Young Systems" description="Published Young Systems LinkedIn posts on Microsoft cloud, automation, infrastructure, and MSP operations.">
+  <div class="updates-refresh">
+    <header class="page-header updates-hero"><div><p class="eyebrow">From the company LinkedIn</p><h1>A little more<br /><span>current.</span></h1><p>Practical notes on Microsoft cloud, automation, and infrastructure. Short reads from Young Systems.</p><div class="actions"><a class="button primary" href={socialLinks.companyLinkedIn} target="_blank" rel="noopener noreferrer">Follow on LinkedIn</a><a class="text-link" href="/blog">Explore technical articles</a></div></div><aside class="updates-art" aria-hidden="true"><span class="updates-art-icon"><ServiceIcon kind="automation" /></span><div class="updates-art-paper"><i></i><b></b><b></b><b></b><b></b><span></span></div><div class="updates-art-back"></div></aside></header>
+    <section class="section updates-browser" aria-labelledby="updates-heading">
+      <div class="home-section-heading"><div><p class="eyebrow">The latest</p><h2 id="updates-heading">Ideas worth sharing.</h2></div><div class="updates-search"><label for="updates-search">Find a post</label><input id="updates-search" type="search" placeholder="Try Microsoft 365 or automation" autocomplete="off" /></div></div>
+      <p class="updates-count" role="status" aria-live="polite">Showing {socialPosts.length} updates</p>
+      {socialPosts.length ? <div class="updates-grid">{socialPosts.map(post => <SocialPostCard post={post} expandable />)}</div> : <p>Updates will appear here as they are published. You can also visit our LinkedIn page.</p>}
+      <p class="updates-empty" hidden>No updates match that search.</p>
+    </section>
+  </div>
+</BaseLayout>
+<script>
+  const search = document.querySelector<HTMLInputElement>('#updates-search');
+  const cards = [...document.querySelectorAll<HTMLElement>('.updates-grid .social-post')];
+  const count = document.querySelector<HTMLElement>('.updates-count');
+  const empty = document.querySelector<HTMLElement>('.updates-empty');
+  const searchable = cards.map(card => ({ card, text: card.textContent?.toLocaleLowerCase('en-US') || '' }));
+  function filterUpdates() {
+    const query = search?.value.trim().toLocaleLowerCase('en-US') || '';
+    let visible = 0;
+    searchable.forEach(({ card, text }) => { card.hidden = !text.includes(query); if (!card.hidden) visible++; });
+    if (count) count.textContent = `Showing ${visible} ${visible === 1 ? 'update' : 'updates'}${query ? ' matching your search' : ''}`;
+    if (empty) empty.hidden = !query || visible > 0;
+  }
+  search?.addEventListener('input', filterUpdates);
+  function openLinkedUpdate() {
+    const card = document.getElementById(window.location.hash.slice(1));
+    const details = card?.querySelector<HTMLDetailsElement>('.social-post-details');
+    if (details) { details.open = true; card?.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', openLinkedUpdate);
+  openLinkedUpdate();
+</script>

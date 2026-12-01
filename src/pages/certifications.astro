@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
 import CertificationCard from '../components/CertificationCard.astro';
 import { certifications } from '../data/certifications';
+const issuers = [...new Set(certifications.map(certification => certification.issuer))];
 ---
-
 <BaseLayout title="Certifications | Young Systems" description="Current Microsoft and CompTIA certifications held by Samuel Young.">
-  <header class="page-header"><p class="eyebrow">Certifications</p><h1>Credentials</h1><p>Current certifications across Microsoft cloud, identity, security, networking, and IT infrastructure.</p></header>
-  <section class="credential-list" aria-label="Certifications">
-    {certifications.map((certification) => <CertificationCard certification={certification} />)}
-  </section>
+  <div class="certifications-refresh">
+    <PageIntro eyebrow="Certifications" title="Learning behind the work." description="Current certifications across Microsoft cloud, identity, security, networking, and IT infrastructure." kind="check"><span slot="title">Learning behind<br /><span>the work.</span></span><div class="actions"><a class="text-link" href="/projects">See the practical work</a></div><div slot="visual" class="credential-showcase"><img src={certifications[0].image} alt={certifications[0].name + ' badge'} width="190" height="190" /><p>{certifications[0].issuer}</p><strong>{certifications[0].name}</strong></div></PageIntro>
+    {issuers.map((issuer, index) => <section class="section" aria-labelledby={`issuer-${index}`}><div class="home-section-heading"><div><p class="eyebrow">Credentials</p><h2 id={`issuer-${index}`}>{issuer}</h2></div><p>Verify each credential with its issuer.</p></div><div class="credential-grid">{certifications.filter(certification => certification.issuer === issuer).map(certification => <CertificationCard certification={certification} />)}</div></section>)}
+  </div>
 </BaseLayout>

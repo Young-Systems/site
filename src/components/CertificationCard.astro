@@ -6,16 +6,16 @@ const { certification } = Astro.props as { certification: Certification };
 <article class="credential-card">
   <img src={certification.image} alt={`${certification.name} badge`} width="96" height="96" loading="lazy" />
   <div class="credential-details">
-    <h2>{certification.name}</h2>
+    <h3>{certification.name}</h3>
     <p class="credential-issuer">{certification.issuer}</p>
     <p class="credential-date">
       Issued {certification.issued}
       {certification.expires && <> · Expires {certification.expires}</>}
     </p>
-    {certification.credentialId && <p class="credential-id">Credential ID {certification.credentialId}</p>}
+    {certification.credentialId && <details class="credential-record"><summary>Credential details</summary><p class="credential-id">Credential ID {certification.credentialId}</p></details>}
     {certification.credentialUrl && (
       <a class="credential-link" href={certification.credentialUrl} target="_blank" rel="noopener noreferrer">
-        Show credential <span aria-hidden="true">↗</span>
+        Verify credential
       </a>
     )}
   </div>
