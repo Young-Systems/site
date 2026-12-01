@@ -23,3 +23,5 @@ secrets.json
 
 # Guides
 docs/*_GUIDE.md
+# Atomic public feed refresh
+src/data/social-posts.json.tmp

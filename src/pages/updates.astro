@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialPostCard from '../components/SocialPostCard.astro';
+import { socialPosts } from '../data/social';
+import { socialLinks } from '../data/site';
+---
+<BaseLayout title="Updates | Young Systems" description="Published Young Systems LinkedIn posts on Microsoft cloud, automation, infrastructure, and MSP operations.">
+  <header class="page-header"><p class="eyebrow">Updates</p><h1>Notes from Young Systems.</h1><p>Short posts on Microsoft cloud, automation, infrastructure, and the work behind reliable systems. Originally shared on our company LinkedIn page.</p><a class="button" href={socialLinks.companyLinkedIn} target="_blank" rel="noopener noreferrer">Follow Young Systems on LinkedIn</a></header>
+  <section class="section" aria-label="Published LinkedIn posts">
+    {socialPosts.length ? <div class="social-archive">{socialPosts.map(post => <SocialPostCard post={post} />)}</div> : <p>Updates will appear here as they are published. You can also visit our LinkedIn page.</p>}
+  </section>
+</BaseLayout>

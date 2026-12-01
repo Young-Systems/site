@@ -3,6 +3,8 @@ import { isBusiness, isLimitedAvailability, availabilityMessage } from '../data/
 import { services, servicesConfig } from '../data/services';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import SocialPostCard from '../components/SocialPostCard.astro';
+import { socialPosts } from '../data/social';
 import { getCollection } from 'astro:content';
 import { projects } from '../data/projects';
 import { isPostPublished } from '../utils/posts';
@@ -79,5 +81,10 @@ const featuredProjects = projects.filter((project) => project.featured).slice(0,
         <div><h3>{post.data.title}</h3><p>{post.data.description}</p></div><span class="arrow" aria-hidden="true">↗</span>
       </a>)}
     </div>
+  </section>}
+  {socialPosts.length > 0 && <section class="section" aria-labelledby="social-heading">
+    <div class="section-heading"><div><p class="eyebrow">From LinkedIn</p><h2 id="social-heading">Latest updates.</h2></div><p>Practical notes on Microsoft cloud, automation, and infrastructure from Young Systems.</p></div>
+    <div class="social-grid">{socialPosts.slice(0, 3).map(post => <SocialPostCard post={post} compact />)}</div>
+    <div class="actions"><a class="button" href="/updates">View all updates</a></div>
   </section>}
 </BaseLayout>

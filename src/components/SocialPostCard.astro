@@ -1,0 +1,24 @@
+---
+import { socialPostTitle, type SocialPost } from '../data/social';
+import { formatEasternDateTime } from '../utils/dates';
+interface Props { post: SocialPost; compact?: boolean; }
+const { post, compact = false } = Astro.props;
+const title = socialPostTitle(post.text);
+const allParagraphs = post.text.split(/\n\s*\n/);
+const paragraphs = allParagraphs[0] === title ? allParagraphs.slice(1) : allParagraphs;
+const excerpt = paragraphs.join('\n\n');
+// Astro escapes all post text; only validated HTTPS URLs become links.
+function segments(text: string) {
+  return text.split(/(https:\/\/[^\s<>]+)/g).map(value => ({ value, isLink: /^https:\/\//.test(value) }));
+}
+---
+<article class:list={['social-post', { 'social-post-compact': compact }]} id={`post-${post.id}`}>
+  <div class="social-post-meta"><span>Young Systems · LinkedIn</span><time datetime={post.publishedAt}>{formatEasternDateTime(new Date(post.publishedAt))}</time></div>
+  <h3>{title}</h3>
+  {post.image && <img class="social-post-image" src={post.image.url} alt={post.image.alt} loading="lazy" decoding="async" referrerpolicy="no-referrer" />}
+  {compact ? <>
+    <p class="social-post-excerpt">{excerpt.slice(0, 350)}{excerpt.length > 350 ? '…' : ''}</p>
+    <a class="social-post-link" href={`/updates/#post-${post.id}`}>Read update<span class="sr-only">: {title}</span></a>
+  </> : <div class="social-post-body">{paragraphs.map(paragraph => <p>{segments(paragraph).map(segment => segment.isLink ? <a href={segment.value} target="_blank" rel="noopener noreferrer">{segment.value}</a> : segment.value)}</p>)}</div>}
+  <a class="social-post-link" href={post.url} target="_blank" rel="noopener noreferrer">View on LinkedIn<span class="sr-only">: {title}</span></a>
+</article>

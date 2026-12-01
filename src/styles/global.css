@@ -409,3 +409,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 
 .preview-banner { padding: 1rem; background: #16344b; color: #f1f7ff; text-align: center; font-size: 1rem; }
 .preview-banner a { color: #b6e1ff; text-decoration: underline; }
+
+/* Published company social posts */
+.social-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.social-post { min-width: 0; padding: 1.75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); scroll-margin-top: 2rem; }
+.social-post-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; color: var(--muted); font-size: .875rem; margin-bottom: 1.25rem; }
+.social-post h3 { font-size: 1.25rem; line-height: 1.4; overflow-wrap: anywhere; }
+.social-post-body p { white-space: pre-line; overflow-wrap: anywhere; color: var(--muted); font-size: 1rem; line-height: 1.75; }
+.social-post-excerpt { color: var(--muted); line-height: 1.7; overflow-wrap: anywhere; }
+.social-post-link { display: inline-block; margin: .5rem 1rem 0 0; text-underline-offset: .2em; }
+.social-archive { max-width: 800px; margin: 0 auto; display: grid; gap: 1.5rem; }
+.social-post-image { display: block; width: 100%; height: auto; max-height: 420px; object-fit: contain; margin: 1rem 0; border-radius: 6px; }
+@media (max-width: 1000px) { .social-grid { grid-template-columns: 1fr; } }
+@media (max-width: 580px) { .social-post { padding: 1.25rem; } }

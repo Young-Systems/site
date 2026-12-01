@@ -5,10 +5,12 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/build-site.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "build:beta": "node scripts/build-beta.mjs"
+    "build:beta": "node scripts/build-beta.mjs",
+    "sync:buffer": "node scripts/sync-buffer.mjs",
+    "test:buffer": "node --test scripts/lib/buffer.test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.6.0",
