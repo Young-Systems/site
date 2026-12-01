@@ -1,11 +1,12 @@
 ---
 import { isBusiness } from '../data/site';
 if (isBusiness) return Astro.redirect('/services');
+import PageIntro from '../components/PageIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Contact | Young Systems" description="Contact Samuel Young about systems engineering, automation, or technical collaboration.">
-  <header class="page-header"><p class="eyebrow">Contact</p><h1>Let’s compare notes.</h1><p>For technical collaboration, questions about something published here, or a conversation about infrastructure and automation.</p></header>
+  <PageIntro eyebrow="Contact" title="Let’s compare notes." description="For technical collaboration, questions about something published here, or a conversation about infrastructure and automation." kind="scope" />
   <section class="contact-intro">
     <h2>Choose the channel that fits.</h2>
     <p>Email is the clearest way to reach me directly. GitHub is where I publish code and technical projects, and LinkedIn is the best place to follow my professional work.</p>
@@ -22,7 +23,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <span class="contact-card-label">Email</span>
         <h2>samuel@young-systems.com</h2>
         <p>Send a message about technical collaboration, something published here, or systems engineering.</p>
-        <span class="contact-card-link">Write an email <span aria-hidden="true">→</span></span>
+        <span class="contact-card-link">Write an email</span>
       </div>
     </a>
 
@@ -40,7 +41,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <span class="contact-card-label">GitHub</span>
         <h2>cyber-syoung</h2>
         <p>Explore the repositories behind my automation, infrastructure projects, documentation, and this website.</p>
-        <span class="contact-card-link">View repositories <span aria-hidden="true">↗</span></span>
+        <span class="contact-card-link">View repositories</span>
       </div>
     </a>
 
@@ -51,12 +52,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       rel="noopener noreferrer"
       aria-label="View Samuel Young on LinkedIn (opens in a new tab)"
     >
-      <img src="/images/profile/samuel-young.jpg" alt="Samuel Young" width="176" height="176" />
+      <img src="/images/profile/samuel-young-professional.jpg" alt="Samuel Young" width="176" height="176" />
       <div class="contact-card-copy">
         <span class="contact-card-label">LinkedIn</span>
         <h2>Samuel Young</h2>
         <p>Experienced Microsoft 365 Engineer, Infrastructure Architect, and Automation Specialist.</p>
-        <span class="contact-card-link">View profile <span aria-hidden="true">↗</span></span>
+        <span class="contact-card-link">View profile</span>
       </div>
     </a>
   </section>

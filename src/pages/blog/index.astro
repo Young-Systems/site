@@ -1,4 +1,5 @@
 ---
+import PageIntro from '../../components/PageIntro.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { isPostPublished } from '../../utils/posts';
@@ -10,8 +11,8 @@ const categoryCounts = new Map(categories.map((category) => [category, posts.fil
 ---
 
 <BaseLayout title="Articles | Young Systems" description="Articles on Microsoft cloud, infrastructure, identity, and automation.">
-  <header class="page-header"><p class="eyebrow">Articles</p><h1>Technical notes without the ceremony.</h1><p>Implementation details, troubleshooting records, and lessons from systems that had to work outside of a diagram.</p></header>
-  <section class="section writing-browser">
+  <PageIntro eyebrow="Articles" title="Technical notes. Practical context." description="Implementation details, troubleshooting records, and lessons from systems that had to work outside of a diagram." kind="handoff"><span slot="title">Technical notes.<br /><span>Practical context.</span></span></PageIntro>
+  <section class="section writing-browser articles-refresh">
     {posts.length ? <>
       <aside class="category-filter" aria-label="Filter articles by category">
         <h2>Topics</h2>
@@ -43,7 +44,7 @@ const categoryCounts = new Map(categories.map((category) => [category, posts.fil
           >
             <time datetime={getPublicationDate(post).toISOString()}>{formatEasternDateTime(getPublicationDate(post))}</time>
             <div><span class="writing-category">{post.data.category}</span><h2>{post.data.title}</h2><p>{post.data.description}</p><ul class="tag-list">{post.data.tags.map((tag) => <li>{tag}</li>)}</ul></div>
-            <span class="arrow" aria-hidden="true">↗</span>
+            <span class="article-read-link">Read article</span>
           </a>)}
         </div>
         <p class="search-empty" hidden>No articles match that search.</p>

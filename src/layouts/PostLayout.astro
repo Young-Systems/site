@@ -8,7 +8,7 @@ const sections = headings.filter((heading: { depth: number }) => heading.depth =
 <BaseLayout title={`${title} | Young Systems`} description={description}>
   <article class:list={["post", { "post-with-navigation": sections.length > 0 }]}>
     <header class="post-header">
-      <a class="back-link" href="/blog">← All articles</a>
+      <a class="back-link" href="/blog">All articles</a>
       <p class="eyebrow">Article</p>
       <h1>{title}</h1>
       <p class="post-dek">{description}</p>
@@ -26,7 +26,7 @@ const sections = headings.filter((heading: { depth: number }) => heading.depth =
               <li>
                 {reference.type && <span>{reference.type}</span>}
                 <a href={reference.url} target="_blank" rel="noopener noreferrer">
-                  {reference.label} <span aria-hidden="true">↗</span>
+                  {reference.label}
                 </a>
               </li>
             ))}
@@ -35,7 +35,7 @@ const sections = headings.filter((heading: { depth: number }) => heading.depth =
       )}
       <div class="share-area">
         <button class="share-button" type="button" data-share-title={title}>
-          Share article <span aria-hidden="true">↗</span>
+          Share article
         </button>
         <span class="share-status" role="status" aria-live="polite"></span>
       </div>

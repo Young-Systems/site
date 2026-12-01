@@ -635,3 +635,98 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 }
 
 .service-catalog { align-items: start; }
+
+/* Consistent introductions and reading layouts across the remaining pages. */
+.page-intro { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .75fr); gap: 4rem; align-items: center; padding: 4.5rem 0; }
+.page-intro h1 { font-size: clamp(2.6rem, 4.7vw, 4.25rem); line-height: 1.16; margin-bottom: 1.5rem; }
+.page-intro h1 span span { color: var(--accent-light); }
+.page-intro .page-intro-copy { max-width: 38rem; color: var(--muted); font-size: 1.125rem; line-height: 1.75; }
+.page-intro-visual { position: relative; isolation: isolate; min-height: 240px; display: grid; place-items: center; }
+.intro-orbit { position: absolute; width: 210px; height: 210px; border: 1px solid #356682; border-radius: 50%; background: radial-gradient(ellipse, #17445b55, transparent 72%); }
+.intro-icon { display: grid; place-items: center; width: 120px; height: 120px; color: #a2ddff; border-radius: 28px; border: 1px solid #639ebd; background: linear-gradient(140deg, #204963, #102638); transform: rotate(-6deg); }
+.intro-icon svg { width: 72px; height: 72px; transform: rotate(6deg); }
+.intro-accent { width: 40px; height: 40px; border: 1px solid #7aa9bc; border-radius: 10px; background: #173445; position: absolute; top: 23px; right: calc(50% - 100px); transform: rotate(10deg); }
+.about-profile { width: min(100%, 340px); margin: 0; }
+.about-profile img { display: block; width: 100%; height: auto; border: 1px solid #426b86; border-radius: 28px 8px 28px 8px; }
+.about-profile figcaption { display: flex; flex-wrap: wrap; gap: .25rem 1rem; justify-content: space-between; padding-top: 1rem; font-size: .875rem; }
+.about-profile figcaption span { color: var(--muted); }
+.about-refresh .section, .certifications-refresh .section { padding: 4rem 0; }
+.about-perspective { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 3rem; align-items: start; }
+.about-perspective h2 { font-size: clamp(2rem, 3.2vw, 2.8rem); line-height: 1.2; }
+.about-perspective p, .about-purpose { color: var(--muted); font-size: 1rem; line-height: 1.8; }
+.about-quote { margin: 0; padding: 2rem; border: 1px solid #36576f; border-radius: 14px; background: linear-gradient(145deg,#17374d,#102033); }
+.about-quote p { font-size: 1.4rem; color: #d2ebfb; line-height: 1.6; margin: 1rem 0 1.5rem; }
+.about-quote cite { color: var(--muted); font-size: .875rem; font-style: normal; }
+.about-purpose { max-width: 58rem; margin-bottom: 2.5rem; }
+.about-principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.about-principles article { padding-top: 1.5rem; border-top: 1px solid #36576f; }
+.about-principles h3 { font-size: 1.3rem; line-height: 1.35; margin-bottom: .75rem; }
+.about-principles p { color: var(--muted); font-size: 1rem; margin: 0; }
+.credential-showcase { width: min(100%, 320px); padding: 2rem; text-align: center; border: 1px solid #36576f; border-radius: 24px 8px; background: radial-gradient(ellipse at 50% 0,#214e6b,#101e2d 80%); }
+.credential-showcase img { width: 160px; height: 160px; object-fit: contain; }
+.credential-showcase p { margin: .75rem 0 .25rem; color: var(--muted); font-size: .875rem; }
+.credential-showcase strong { display: block; font-size: 1.125rem; font-weight: 500; line-height: 1.5; }
+.credential-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.credential-grid .credential-card { min-width: 0; grid-template-columns: 80px minmax(0, 1fr); gap: 1.25rem; padding: 1.75rem; border: 1px solid var(--line); border-top: 2px solid #397fa6; border-radius: 12px; background: linear-gradient(145deg, #132638, #0e1926); }
+.credential-grid .credential-card img { width: 80px; height: 80px; }
+.credential-details h3 { font-size: 1.25rem; line-height: 1.4; letter-spacing: -.02em; margin: 0 0 .5rem; }
+.credential-issuer { font-size: 1rem; }
+.credential-date, .credential-id { font-size: .875rem; line-height: 1.7; }
+.credential-record { margin: .75rem 0; }
+.credential-record summary { font-size: .875rem; color: var(--muted); cursor: pointer; }
+.credential-record .credential-id { overflow-wrap: anywhere; margin-top: .5rem; }
+.credential-link { border: 0; padding: .25rem 0; border-radius: 0; color: var(--accent-light); text-decoration: underline; text-underline-offset: .3em; font-size: .875rem; font-weight: 500; }
+.articles-refresh .writing-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.articles-refresh .writing-item { display: flex; flex-direction: column; align-items: start; gap: 1rem; min-width: 0; padding: 1.75rem; border: 1px solid var(--line); border-top: 2px solid #397fa6; border-radius: 12px; background: linear-gradient(145deg,#132638,#0e1926); text-decoration: none; transition: border-color .2s, background .2s; }
+.articles-refresh .writing-item:hover { border-color: var(--accent-light); background: var(--surface-raised); }
+.articles-refresh .writing-item[hidden] { display: none; }
+.articles-refresh .writing-item h2 { font-size: 1.3rem; line-height: 1.4; margin: .5rem 0 .75rem; }
+.articles-refresh .writing-item p { font-size: 1rem; line-height: 1.75; }
+.articles-refresh .writing-item time, .writing-category { font-size: .875rem; }
+.articles-refresh .tag-list li, .post-header .tag-list li { font-size: .875rem; border: 0; padding: 0; }
+.articles-refresh .tag-list, .post-header .tag-list { gap: .5rem 1rem; }
+.article-read-link { margin-top: auto; font-size: .875rem; color: var(--accent-light); text-decoration: underline; text-underline-offset: .3em; }
+.category-button { font-size: 1rem; }
+.category-filter h2 { font-size: 1.125rem; }
+.article-search-label, .filter-summary, .category-select-label { font-size: .875rem; }
+.post-header { padding-top: 1rem; }
+.post-header h1 { font-size: clamp(2.25rem, 4.4vw, 3.75rem); line-height: 1.18; margin-top: 1.25rem; }
+.post-header .back-link { color: var(--accent-light); font-size: .875rem; text-underline-offset: .3em; }
+.post-dek { font-size: 1.125rem; line-height: 1.8; }
+.post-details { font-size: .875rem; color: var(--muted); }
+.post-references { border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; background: linear-gradient(145deg,#132638,#0e1926); }
+.post-references h2, .post-references li > span { font-size: .875rem; color: var(--muted); }
+.post-navigation { background: #112130; border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
+.post-navigation summary, .post-navigation a { font-size: .875rem; }
+.share-button { border-radius: 6px; font-size: .875rem; }
+.contact-intro { max-width: 50rem; padding-top: 1rem; }
+.contact-intro h2 { font-size: 1.75rem; line-height: 1.3; }
+.contact-intro p { font-size: 1rem; }
+.contact-cards { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 2rem; gap: 1.25rem; }
+.contact-card { display: flex; align-items: start; flex-direction: column; gap: 1.5rem; padding: 1.75rem; background: linear-gradient(145deg,#132638,#0e1926); border-top: 2px solid #397fa6; min-width: 0; }
+.contact-card img, .contact-card-mark { width: 80px; height: 80px; border-radius: 16px; }
+.contact-card-mark { font-size: 2.5rem; }
+.contact-card-mark svg { width: 40px; height: 40px; }
+.contact-card h2 { font-size: 1.25rem; line-height: 1.4; }
+.contact-card p { font-size: 1rem; }
+.contact-card-label, .contact-card-link { font-size: .875rem; }
+.contact-card-link { text-decoration: underline; text-underline-offset: .3em; }
+@media (max-width: 1000px) {
+  .page-intro { gap: 2rem; }
+  .articles-refresh { gap: 2rem; }
+  .articles-refresh .writing-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 850px) {
+  .page-intro { grid-template-columns: 1fr; padding: 3.5rem 0; }
+  .page-intro-visual { justify-self: center; width: min(100%, 340px); }
+  .about-perspective { grid-template-columns: 1fr; gap: 2rem; }
+  .about-principles, .contact-cards { grid-template-columns: 1fr; }
+  .credential-grid { grid-template-columns: 1fr; }
+  .articles-refresh .writing-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 580px) {
+  .about-refresh .section, .certifications-refresh .section { padding: 3rem 0; }
+  .credential-grid .credential-card { grid-template-columns: 1fr; padding: 1.5rem; }
+  .articles-refresh .writing-list { grid-template-columns: 1fr; }
+  .about-quote { padding: 1.5rem; }
+}
