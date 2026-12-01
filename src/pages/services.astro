@@ -12,7 +12,7 @@ const endpoint = servicesConfig.inquiryEndpoint.trim();
 if (servicesConfig.acceptingProjects && endpoint && !servicesConfig.turnstileSiteKey) throw new Error('Configure PUBLIC_TURNSTILE_SITE_KEY with the inquiry endpoint.');
 if (endpoint && !endpoint.startsWith('https://')) throw new Error('Project inquiry endpoint must use HTTPS.');
 ---
-<BaseLayout title={servicesConfig.acceptingProjects ? 'Project Services & Contact | Young Systems' : 'Contact | Young Systems'} description={isLimitedAvailability ? siteDescription : servicesConfig.acceptingProjects ? 'Migrations, automation, cloud, Entra ID, systems administration, integrations, and MSP tooling for MSPs and businesses.' : 'Contact Samuel Young about articles, technical collaboration, and systems engineering.'}>
+<BaseLayout title={servicesConfig.acceptingProjects ? 'Project Services & Contact | Young Systems' : 'Contact | Young Systems'} description={isLimitedAvailability ? siteDescription : servicesConfig.acceptingProjects ? 'Migrations, automation, cloud, Entra ID, systems administration, integrations, and MSP tooling for MSPs and businesses.' : 'Contact Samuel Young about articles, technical collaboration, and infrastructure engineering.'}>
   <div class="services-refresh">
   {servicesConfig.acceptingProjects ? <header class="page-header services-hero">
     <div><p class="eyebrow">For MSPs & businesses</p>
@@ -23,7 +23,7 @@ if (endpoint && !endpoint.startsWith('https://')) throw new Error('Project inqui
     <aside class="service-hero-art" aria-label="From project planning to handoff"><span class="service-hero-orbit"></span><span class="service-hero-center"><ServiceIcon kind="automation" /></span><span class="service-hero-node node-cloud"><ServiceIcon kind="cloud" /></span><span class="service-hero-node node-network"><ServiceIcon kind="network" /></span><span class="service-hero-node node-check"><ServiceIcon kind="check" /></span></aside>
   </header> : <header class="page-header">
     <p class="eyebrow">Contact</p><h1>Let’s connect.</h1>
-    <p>For questions about my articles or projects, or a conversation about systems engineering and automation, you can reach me by email.</p>
+    <p>For questions about my articles or projects, or a conversation about infrastructure engineering and automation, you can reach me by email.</p>
     <p class="availability-note">I am currently unavailable for new contract projects.</p>
     <div class="actions"><a class="button primary" href={`mailto:${servicesConfig.email}`}>Email Samuel Young</a><a class="button" href="/blog">Explore articles</a></div>
   </header>}
