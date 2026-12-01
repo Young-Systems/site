@@ -733,8 +733,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 
 /* Transparent engagement pricing, using the shared visual language. */
 .pricing-refresh .section { padding: 4rem 0; }
-.pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
-.pricing-card { min-width: 0; padding: 1.75rem; border: 1px solid var(--line); border-top: 2px solid #397fa6; border-radius: 12px; background: linear-gradient(145deg,#132638,#0e1926); }
+.pricing-refresh .actions { align-items: center; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: stretch; }
+.pricing-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 1.75rem; border: 1px solid var(--line); border-top: 2px solid #397fa6; border-radius: 12px; background: linear-gradient(145deg,#132638,#0e1926); }
+.pricing-card > .text-link:last-child { margin-top: auto; }
 .pricing-card h3 { font-size: 1.5rem; line-height: 1.3; margin-bottom: 1rem; }
 .pricing-card p, .pricing-card li { font-size: 1rem; line-height: 1.75; color: var(--muted); }
 .pricing-card h4 { font-size: 1rem; font-weight: 600; margin: 1.5rem 0 .75rem; }
