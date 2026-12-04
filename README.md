@@ -31,3 +31,4 @@ Changes take effect after restarting the dev server or rebuilding the deployment
 - [LinkedIn/Buffer feed configuration](docs/BUFFER_FEED.md)
 - [Beta preview and release workflow](docs/BETA_PREVIEW.md)
 - [Project inquiry Worker and email template](workers/project-inquiry/README.md)
+- [Internal documentation hub and Cloudflare Access configuration](docs/INTERNAL_DOCUMENTS.md)

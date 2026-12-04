@@ -1,0 +1,12 @@
+{
+  "name": "young-systems-internal-documents",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-04",
+  "workers_dev": false,
+  "preview_urls": false,
+  "keep_vars": true,
+  "routes": [
+    { "pattern": "young-systems.com/internal/documents*", "zone_name": "young-systems.com" }
+  ],
+  "build": { "command": "npm run build" }
+}
