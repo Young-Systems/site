@@ -13,9 +13,9 @@ The public site stays on GitHub Pages, deployed only from `main`. A separate Clo
 7. Deploy. Open the returned `pages.dev` URL and confirm the Beta preview banner, Projects page, and availability wording.
 8. Under this Pages project's Custom domains, add `test-website.cloud.young-systems.com`. Complete the DNS setup offered by Cloudflare and wait for the domain to become Active. Leave the records for `young-systems.com` unchanged.
 
-Do not configure the production inquiry endpoint or Turnstile key on beta. It defaults to preparing an email, avoiding test submissions to the live endpoint. If live-form testing is needed later, use a separately scoped test endpoint and matching Turnstile hostname configuration.
+Do not configure the production inquiry endpoint or Turnstile key on beta. Beta always simulates inquiry submissions locally, even if an endpoint is configured; it never calls the production endpoint or opens an email draft. Production retains its endpoint or email fallback configuration.
 
-To review the inquiry confirmation without sending an email, visit `/services#inquiry` on beta and select **Preview success confirmation** beneath the form. The beta-only control opens the same success dialog used after an accepted production submission; it does not send or reset the form. Confirm the dialog is visible, dismissible with Done or Escape, and usable on mobile. Production builds omit the preview control.
+To review the inquiry confirmation without sending an email, visit `/services#inquiry` on beta, complete the required fields with test data, and select **Send test inquiry**. The simulated submission resets the form and opens the same confirmation dialog used after an accepted production submission, with a beta-only notice. Confirm the dialog is visible, dismissible with Done or Escape, and usable on mobile. Production builds omit the simulation mode and notice.
 
 ## Daily review and release
 

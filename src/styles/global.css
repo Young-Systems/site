@@ -292,8 +292,7 @@ a.project-card:hover { background: var(--surface-raised); }
 #project-inquiry .inquiry-trap { display: none; }
 #project-inquiry button { justify-self: start; cursor: pointer; font-family: var(--sans); }
 #inquiry-status { margin: 0; font-size: .85rem; }
-.inquiry-preview-control { padding: .9rem; border: 1px dashed var(--line-strong); border-radius: 8px; }
-.inquiry-preview-control p { margin: 0 0 .6rem; font-size: .85rem; }
+.inquiry-preview-notice { margin: 0; padding: .9rem; border: 1px dashed var(--line-strong); border-radius: 8px; font-size: .85rem; }
 .inquiry-success-dialog { width: min(calc(100% - 2rem), 32rem); max-height: calc(100dvh - 2rem); overflow: auto; margin: auto; padding: clamp(1.5rem, 5vw, 2.5rem); text-align: center; border: 1px solid #47738c; border-radius: 16px; background: linear-gradient(145deg,#182c40,#111b29); color: var(--text); box-shadow: 0 24px 90px #0008; }
 .inquiry-success-dialog::backdrop { background: #050c15cc; backdrop-filter: blur(3px); }
 .inquiry-success-dialog .inquiry-success-icon { display: grid; place-items: center; width: 4.25rem; height: 4.25rem; margin: 0 auto 1.25rem; border: 1px solid #4ba88b; border-radius: 50%; background: #173e36; color: #83e1bb; }
