@@ -292,6 +292,20 @@ a.project-card:hover { background: var(--surface-raised); }
 #project-inquiry .inquiry-trap { display: none; }
 #project-inquiry button { justify-self: start; cursor: pointer; font-family: var(--sans); }
 #inquiry-status { margin: 0; font-size: .85rem; }
+.inquiry-preview-notice { margin: 0; padding: .9rem; border: 1px dashed var(--line-strong); border-radius: 8px; font-size: .85rem; }
+.inquiry-success-dialog { width: min(calc(100% - 2rem), 32rem); max-height: calc(100dvh - 2rem); overflow: auto; margin: auto; padding: clamp(1.5rem, 5vw, 2.5rem); text-align: center; border: 1px solid #47738c; border-radius: 16px; background: linear-gradient(145deg,#182c40,#111b29); color: var(--text); box-shadow: 0 24px 90px #0008; }
+.inquiry-success-dialog::backdrop { background: #050c15cc; backdrop-filter: blur(3px); }
+.inquiry-success-dialog .inquiry-success-icon { display: grid; place-items: center; width: 4.25rem; height: 4.25rem; margin: 0 auto 1.25rem; border: 1px solid #4ba88b; border-radius: 50%; background: #173e36; color: #83e1bb; }
+.inquiry-success-icon svg { width: 2.6rem; height: 2.6rem; }
+.inquiry-success-dialog .eyebrow { margin: 0 0 .6rem; }
+.inquiry-success-dialog h2 { margin: 0 0 .85rem; font-size: clamp(2.1rem, 7vw, 3rem); }
+.inquiry-success-dialog #inquiry-success-message { margin: 0 0 1.25rem; font-size: 1.1rem; color: var(--text); }
+.inquiry-success-dialog #inquiry-success-followup { padding: 1rem; margin-bottom: 1.25rem; border: 1px solid var(--line); border-radius: 8px; text-align: left; background: #0b1521; }
+.inquiry-success-dialog #inquiry-success-followup p { margin: 0; font-size: .93rem; overflow-wrap: anywhere; }
+.inquiry-success-dialog #inquiry-success-followup p + p { margin-top: .7rem; }
+.inquiry-success-dialog #inquiry-success-followup a { color: var(--accent-light); text-decoration: underline; }
+.inquiry-success-dialog .inquiry-success-preview-note { color: #ffcc8b; font-size: .85rem; }
+.inquiry-success-dialog button { cursor: pointer; justify-content: center; width: 100%; font: 600 1rem var(--sans); }
 .page-header .availability-note { margin-top: 2rem; }
 @media (max-width: 850px) {
   .services-callout { align-items: flex-start; flex-direction: column; }
