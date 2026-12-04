@@ -12,6 +12,7 @@ const serviceGroups = [
   { id: 'infrastructure', kind: 'network' as const, title: 'Infrastructure & Planning', description: 'Improve the systems your business relies on.', indexes: [2, 7] },
 ];
 const endpoint = servicesConfig.inquiryEndpoint.trim();
+const isPreview = import.meta.env.PUBLIC_SITE_PREVIEW === 'true';
 if (servicesConfig.acceptingProjects && endpoint && !servicesConfig.turnstileSiteKey) throw new Error('Configure PUBLIC_TURNSTILE_SITE_KEY with the inquiry endpoint.');
 if (endpoint && !endpoint.startsWith('https://')) throw new Error('Project inquiry endpoint must use HTTPS.');
 ---
@@ -74,8 +75,18 @@ if (endpoint && !endpoint.startsWith('https://')) throw new Error('Project inqui
       <aside class="inquiry-response-note" id="inquiry-response-guidance"><h3>When to expect a reply</h3><p>Please allow <strong>24–48 hours</strong> for a response, though I usually reply sooner.</p><p>If you don’t hear back, check your spam/junk folder or your organization’s email quarantine. You’re welcome to email <a href={`mailto:${servicesConfig.email}`}>{servicesConfig.email}</a> directly.</p></aside>
       <button class="button primary" type="submit">{endpoint ? 'Send inquiry' : 'Prepare email inquiry'}</button>
       <p id="inquiry-status" role="status" aria-live="polite"></p>
+      {isPreview && <div class="inquiry-preview-control"><p>Beta only: preview the confirmation window without sending an inquiry.</p><button class="button" id="preview-inquiry-success" type="button">Preview success confirmation</button></div>}
       <noscript><p>{endpoint ? 'Enable JavaScript to use this form, or use the email link above.' : 'Please email your project details using the email link above.'}</p></noscript>
     </form>
+    <dialog id="inquiry-success-dialog" class="inquiry-success-dialog" aria-labelledby="inquiry-success-title" aria-describedby="inquiry-success-message inquiry-success-followup">
+      <div class="inquiry-success-icon" aria-hidden="true"><ServiceIcon kind="check" /></div>
+      <p class="eyebrow">Inquiry confirmation</p>
+      <h2 id="inquiry-success-title">Success!</h2>
+      <p id="inquiry-success-message">Your inquiry was accepted for delivery. Thank you.</p>
+      <div id="inquiry-success-followup"><p>Please allow <strong>24–48 hours</strong> for a response, though I usually reply sooner.</p><p>If you don’t hear back, check your spam/junk folder or your organization’s email quarantine. You’re welcome to email <a href={`mailto:${servicesConfig.email}`}>{servicesConfig.email}</a> directly.</p></div>
+      {isPreview && <p id="inquiry-success-preview-note" class="inquiry-success-preview-note" hidden>Beta preview only. No inquiry was sent.</p>}
+      <form method="dialog"><button class="button primary" autofocus>Done</button></form>
+    </dialog>
   </section>}
   {endpoint && servicesConfig.acceptingProjects && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
   </div>
@@ -88,6 +99,20 @@ if (endpoint && !endpoint.startsWith('https://')) throw new Error('Project inqui
   openLinkedService();
   window.addEventListener('hashchange', openLinkedService);
   const form = document.querySelector<HTMLFormElement>('#project-inquiry');
+  const successDialog = document.querySelector<HTMLDialogElement>('#inquiry-success-dialog');
+  const successMessage = document.querySelector<HTMLElement>('#inquiry-success-message');
+  const previewNote = document.querySelector<HTMLElement>('#inquiry-success-preview-note');
+  const previewButton = document.querySelector<HTMLButtonElement>('#preview-inquiry-success');
+  let returnFocus: HTMLElement | null = null;
+  function showInquirySuccess(message: string, trigger: HTMLElement | null, preview = false) {
+    if (!successDialog || typeof successDialog.showModal !== 'function' || successDialog.open) return;
+    if (successMessage) successMessage.textContent = message;
+    if (previewNote) previewNote.hidden = !preview;
+    returnFocus = trigger;
+    try { successDialog.showModal(); } catch { returnFocus = null; /* Inline status remains available if the dialog cannot open. */ }
+  }
+  previewButton?.addEventListener('click', () => showInquirySuccess('Your inquiry was accepted for delivery. Thank you.', previewButton, true));
+  successDialog?.addEventListener('close', () => { returnFocus?.focus({ preventScroll: true }); returnFocus = null; });
   const inquiryKind = new URLSearchParams(window.location.search).get('inquiry');
   const projectTypes: Record<string, string> = { migration: 'Migrations', integrations: 'Integrations & identity lifecycle' };
   if (form && inquiryKind && projectTypes[inquiryKind]) {
@@ -122,9 +147,12 @@ if (endpoint && !endpoint.startsWith('https://')) throw new Error('Project inqui
       try {
         const response = await fetch(form.dataset.endpoint!, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(Object.fromEntries(data)), signal:AbortSignal.timeout(25000)});
         const result = await response.json();
-        const message = typeof result.message === 'string' ? result.message : 'Unable to confirm delivery. Please use the email link.';
+        const message = typeof result.message === 'string' ? result.message : response.ok ? 'Your inquiry was accepted for delivery. Thank you.' : 'Unable to confirm delivery. Please use the email link.';
         if (status) status.textContent = response.ok ? `${message} ${form.dataset.responseGuidance || ''}` : message;
-        if (response.ok) form.reset();
+        if (response.ok) {
+          form.reset();
+          showInquirySuccess(message, button);
+        }
       } catch {
         if (status) status.textContent = 'Unable to confirm delivery. Your message is still here. Please use the email link or try again later.';
       } finally {

@@ -15,6 +15,8 @@ The public site stays on GitHub Pages, deployed only from `main`. A separate Clo
 
 Do not configure the production inquiry endpoint or Turnstile key on beta. It defaults to preparing an email, avoiding test submissions to the live endpoint. If live-form testing is needed later, use a separately scoped test endpoint and matching Turnstile hostname configuration.
 
+To review the inquiry confirmation without sending an email, visit `/services#inquiry` on beta and select **Preview success confirmation** beneath the form. The beta-only control opens the same success dialog used after an accepted production submission; it does not send or reset the form. Confirm the dialog is visible, dismissible with Done or Escape, and usable on mobile. Production builds omit the preview control.
+
 ## Daily review and release
 
 - Commit proposed changes to `beta` using GitHub in a browser or an editor. Cloudflare automatically rebuilds it on each push.
