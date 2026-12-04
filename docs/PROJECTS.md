@@ -95,5 +95,5 @@ For a fundamentally different visual, create a dedicated component, register its
 
 1. Synchronize `beta` with the current `main` before starting new work.
 2. Edit the project data on `beta` and run `npm ci` if dependencies are not installed, then `npm run check`, `npm run build`, and `npm run build:beta`.
-3. Push to `beta` for review. Once deployed, review `/projects` on the beta website, including default grouping, primary and secondary category filtering, project-type filtering, empty results, mobile layout, service links, and any new case-study pages. Verify homepage placement if `featured` is enabled.
+3. Push to `beta` for review. Once deployed, review `/projects` on the beta website, including default grouping, primary and secondary category filtering, project-type filtering, empty results, mobile layout, service links, and any new case-study pages. Verify homepage placement if `featured` is enabled. For case-study diagrams, verify the correct diagram appears (or is omitted), arrow labels and workflow stages are accurate, and grouped items wrap without overflow on mobile. Check existing case studies when changing shared diagram components.
 4. Promote to `main` only after approval, following [the beta release workflow](BETA_PREVIEW.md).

@@ -25,5 +25,9 @@ Changes take effect after restarting the dev server or rebuilding the deployment
 
 ## Maintaining the portfolio
 
-- [Adding and categorizing projects and case studies](docs/PROJECTS.md)
+- [Adding and categorizing projects, case studies, and diagrams](docs/PROJECTS.md)
+- [Certifications and portfolio maintenance](docs/PORTFOLIO_GUIDE.md)
+- [Blog publishing guide](docs/BLOG_GUIDE.md)
+- [LinkedIn/Buffer feed configuration](docs/BUFFER_FEED.md)
 - [Beta preview and release workflow](docs/BETA_PREVIEW.md)
+- [Project inquiry Worker and email template](workers/project-inquiry/README.md)
