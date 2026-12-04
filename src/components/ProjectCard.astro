@@ -1,6 +1,6 @@
 ---
 import ProjectVisual from './ProjectVisual.astro';
-import { projectCategories, type Project } from '../data/projects';
+import { projectCategories, projectServices, type Project } from '../data/projects';
 interface Props { project: Project; visual?: boolean; compact?: boolean; }
 const { project, visual = false, compact = false } = Astro.props;
 const { title, description, tags, status, href } = project;
@@ -10,10 +10,11 @@ const Element = href ? 'a' : 'article';
 
 <Element class:list={['project-card', {'project-card-illustrated': visual}]} {...(href ? { href } : {})} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
   {visual && <ProjectVisual project={project} />}
-  <p class="eyebrow">{projectCategories[project.category].title}</p>
-  <div class="project-meta"><span>{status}</span><span aria-hidden="true">/</span><span>{tags[0]}</span></div>
+  <p class="eyebrow">{projectServices[project.services[0]].title}</p>
+  <div class="project-meta"><span>{projectCategories[project.category].title}</span><span aria-hidden="true">/</span><span>{status}</span></div>
   <h3>{title}</h3>
   <p>{compact ? project.summary || description : description}</p>
+  {project.services.length > 1 && <p class="project-related-services">Also relevant to: {project.services.slice(1).map(service => projectServices[service].title).join(' · ')}</p>}
   <ul class="tag-list" aria-label="Technologies">
     {tags.map((tag) => <li>{tag}</li>)}
   </ul>

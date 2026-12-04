@@ -536,6 +536,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 }
 
 .project-category-nav { display: flex; position: static; flex-direction: row; align-items: center; padding: 0; background: transparent; border: 0; }
+.project-filters { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.project-filters label { display: grid; gap: .5rem; flex: 1 1 14rem; color: var(--muted); font-size: .875rem; }
+.project-filters select { width: 100%; padding: .8rem; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--text); background: var(--surface); font: inherit; }
+.project-filters p { flex: 1 0 100%; margin: 0; color: var(--muted); font-size: .875rem; }
+.project-filters[hidden], .project-service-section[hidden], .project-filter-item[hidden] { display: none; }
+.project-filter-item { min-width: 0; display: flex; }
+.project-filter-item .project-card { width: 100%; }
+.project-card .project-related-services { font-size: .875rem; color: var(--muted); }
+.case-service-links { margin-top: 2rem; }
+.case-service-links .tag-list { flex-wrap: wrap; }
+.service-detail[id] { scroll-margin-top: 2rem; }
 
 /* Keep the portrait decoration attached to the image, clear of its caption. */
 .engineer-portrait::before { content: none; }
