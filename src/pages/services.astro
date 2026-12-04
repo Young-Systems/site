@@ -4,6 +4,8 @@ import { socialLinks, isLimitedAvailability, siteDescription } from '../data/sit
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServiceIcon from '../components/ServiceIcon.astro';
 import { servicesConfig, services } from '../data/services';
+import { projects, projectServices, type ProjectService } from '../data/projects';
+const projectServiceForIndex = (index: number) => (Object.keys(projectServices) as ProjectService[]).find(key => projectServices[key].serviceIndex === index)!;
 const serviceGroups = [
   { id: 'microsoft', kind: 'cloud' as const, title: 'Microsoft Cloud & Identity', description: 'A clear plan for users, access, and devices.', indexes: [0, 3, 4] },
   { id: 'automation', kind: 'automation' as const, title: 'Automation & Integrations', description: 'Connect the tools. Reduce the repetitive work.', indexes: [1, 5, 6] },
@@ -33,7 +35,11 @@ if (endpoint && !endpoint.startsWith('https://')) throw new Error('Project inqui
       <div class="home-section-heading"><div><p class="eyebrow">Engineering services</p><h2 id="services-heading">Where can I help?</h2></div><p>Choose an area to explore the scope.</p></div>
       <div class="service-catalog">{serviceGroups.map(group => <section class="service-family" aria-labelledby={`${group.id}-heading`}>
         <span class="service-icon"><ServiceIcon kind={group.kind} /></span><h3 id={`${group.id}-heading`}>{group.title}</h3><p>{group.description}</p>
-        <div class="service-detail-list">{group.indexes.map(index => <details class="service-detail"><summary><span>{services[index].title}</span><i aria-hidden="true"></i></summary><div><p>{services[index].description}</p><p><strong>Typical scope</strong><br />{services[index].deliverables}</p></div></details>)}</div>
+        <div class="service-detail-list">{group.indexes.map(index => {
+          const key = projectServiceForIndex(index);
+          const related = projects.filter(project => project.services.includes(key));
+          return <details class="service-detail" id={`service-${key}`}><summary><span>{services[index].title}</span><i aria-hidden="true"></i></summary><div><p>{services[index].description}</p><p><strong>Typical scope</strong><br />{services[index].deliverables}</p>{related.length > 0 && <p><a class="text-link" href={`/projects?service=${key}`}>Explore related projects ({related.length})</a></p>}</div></details>;
+        })}</div>
       </section>)}</div>
     </section>
     <section id="partnership" class="section partnership-section" aria-labelledby="partnership-heading">
@@ -75,6 +81,12 @@ if (endpoint && !endpoint.startsWith('https://')) throw new Error('Project inqui
   </div>
 </BaseLayout>
 <script>
+  const openLinkedService = () => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement && target.classList.contains('service-detail')) target.open = true;
+  };
+  openLinkedService();
+  window.addEventListener('hashchange', openLinkedService);
   const form = document.querySelector<HTMLFormElement>('#project-inquiry');
   const inquiryKind = new URLSearchParams(window.location.search).get('inquiry');
   const projectTypes: Record<string, string> = { migration: 'Migrations', integrations: 'Integrations & identity lifecycle' };

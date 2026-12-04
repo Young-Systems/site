@@ -3,7 +3,7 @@
 Source for [young-systems.com](https://young-systems.com), a business and technical portfolio site built with Astro.
 ## Business, Limited availability, and Portfolio modes
 
-All three modes use the same logo, dark blue theme, layout, article library, and certifications. Projects are available only in Portfolio mode; Business mode redirects `/projects` to `/services`.
+All three modes use the same logo, dark blue theme, layout, article library, certifications, and projects. The Projects page organizes engineering experience by service area, with separate professional and lab project filters.
 
 The owner controls the deployment mode in `src/data/site.ts`: change the default (currently `business`) to `limited` or `portfolio`, then rebuild and deploy. Alternatively set `PUBLIC_SITE_MODE=portfolio` in the build environment (this overrides the file). Accepted values are `business`, `limited`, and `portfolio`; invalid values fail the build.
 
@@ -22,3 +22,8 @@ PUBLIC_SITE_MODE=portfolio npm run dev
 ```
 
 Changes take effect after restarting the dev server or rebuilding the deployment. Keep any deployment environment override aligned with the desired mode. The inquiry Worker has its own configuration and lifecycle; switching the website to Portfolio removes the form but does not shut down a separately deployed Worker.
+
+## Maintaining the portfolio
+
+- [Adding and categorizing projects and case studies](docs/PROJECTS.md)
+- [Beta preview and release workflow](docs/BETA_PREVIEW.md)

@@ -4,8 +4,22 @@ export const projectCategories = {
 } as const;
 export type ProjectCategory = keyof typeof projectCategories;
 
+// Keys correspond to the service catalog, independently of professional/lab context.
+export const projectServices = {
+  migration: { title: 'Migration Engineering', serviceIndex: 0 },
+  automation: { title: 'Automation Engineering', serviceIndex: 1 },
+  infrastructure: { title: 'Cloud & Infrastructure Engineering', serviceIndex: 2 },
+  identity: { title: 'Identity & Access Management', serviceIndex: 3 },
+  endpoints: { title: 'Endpoint Management', serviceIndex: 4 },
+  integrations: { title: 'Integration Engineering', serviceIndex: 5 },
+  'msp-tools': { title: 'MSP Tooling', serviceIndex: 6 },
+  planning: { title: 'Assessments & Project Planning', serviceIndex: 7 },
+} as const;
+export type ProjectService = keyof typeof projectServices;
+
 export interface Project {
   category: ProjectCategory;
+  services: [ProjectService, ...ProjectService[]];
   title: string;
   description: string;
   summary?: string;
@@ -21,6 +35,7 @@ export const projects: Project[] = [
   {
     category: 'professional',
     title: 'Microsoft 365 Acquisition Migration',
+    services: ['migration', 'planning'],
     description: 'Lead engineer for an approximately 70-user migration into a parent company’s Microsoft tenant, completed with limited downtime.',
     tags: ['Microsoft 365', 'Tenant migration'],
     status: 'Completed',
@@ -30,6 +45,7 @@ export const projects: Project[] = [
   {
     category: 'professional',
     title: 'Microsoft 365 Migration Toolkit',
+    services: ['migration', 'automation'],
     description: 'PowerShell-driven discovery, staging, validation, and remediation workflows for Microsoft 365 migration projects.',
     tags: ['PowerShell', 'Microsoft Graph', 'Exchange Online'],
     status: 'In progress',
@@ -38,6 +54,7 @@ export const projects: Project[] = [
   {
     category: 'professional',
     title: 'Identity and Access Management Improvements',
+    services: ['identity', 'automation'],
     summary: 'Microsoft Graph reporting to review group membership and standardize access with department owners.',
     description: 'By utilizing Graph, I am able to build a custom report to export current user and group membership. With this data, I work with department heads to confirm usage and standardize access provisions.',
     tags: ['Microsoft 365', 'Microsoft Graph', 'Entra ID'],
@@ -47,6 +64,7 @@ export const projects: Project[] = [
   {
     category: 'professional',
     title: 'Documentation Standardization',
+    services: ['msp-tools', 'planning'],
     description: 'I am a part of an effort that would standardize documentation company-wide. This effort is in the early stages.',
     tags: ['Automation', 'Infrastructure', 'IT Glue'],
     status: 'In progress',
@@ -55,6 +73,7 @@ export const projects: Project[] = [
   {
     category: 'lab',
     title: 'Microsoft Entra Test Tenant',
+    services: ['identity', 'infrastructure'],
     description: 'Leveraging the free E5 trial plan for testing custom solutions and implementing best practices while studying Microsoft services.',
     tags: ['Microsoft 365', 'Microsoft Administration', 'Entra ID'],
     status: 'Operating',
@@ -63,6 +82,7 @@ export const projects: Project[] = [
   {
     category: 'lab',
     title: 'Segmented Proxmox Homelab',
+    services: ['infrastructure'],
     description: 'Multi-node virtualization environment with OPNsense routing, isolated service networks, centralized DNS, and secure remote access.',
     tags: ['Proxmox', 'OPNsense', 'VLANs', 'NetBird'],
     status: 'Operating',
@@ -71,6 +91,7 @@ export const projects: Project[] = [
   {
     category: 'lab',
     title: 'Cloud Edge Services',
+    services: ['infrastructure', 'identity'],
     description: 'Public-cloud ingress and identity layer that connects remote clients to private services without directly exposing the homelab.',
     tags: ['Traefik', 'Authentik', 'Docker', 'OCI'],
     status: 'Operating',
@@ -79,6 +100,7 @@ export const projects: Project[] = [
   {
     category: 'lab',
     title: 'Media Automation Platform',
+    services: ['automation', 'infrastructure'],
     description: 'Containerized request, acquisition, organization, and playback pipeline with network isolation and shared storage.',
     tags: ['Docker Compose', 'Jellyfin', 'Linux'],
     status: 'Operating',
@@ -87,6 +109,7 @@ export const projects: Project[] = [
   {
     category: 'lab',
     title: 'Network Documentation Model',
+    services: ['planning', 'infrastructure'],
     description: 'A lightweight source of truth for subnets, VLANs, endpoints, services, and dependencies.',
     tags: ['Documentation', 'IPAM', 'Architecture'],
     status: 'Operating',
@@ -95,6 +118,7 @@ export const projects: Project[] = [
   {
     category: 'professional',
     title: 'Azure Functions for MSP Integrations',
+    services: ['integrations', 'automation', 'msp-tools'],
     description: 'Primary engineer for Azure Functions integrations across Autotask, Datto RMM, and IT Glue, including custom workflows and PagerDuty notifications.',
     tags: ['Automation', 'Infrastructure', 'Azure'],
     status: 'Operating',
@@ -104,6 +128,7 @@ export const projects: Project[] = [
   {
     category: 'professional',
     title: 'Implemented Secret Management via IT Glue Flexible Assets',
+    services: ['msp-tools', 'integrations', 'automation'],
     description: 'Utilizing IT Glue Flexible Assets, I implemented a secret management solution that included leveraging its API to retrieve secrets in a secure manner.',
     tags: ['Automation', 'Infrastructure', 'IT Glue'],
     status: 'Operating',
