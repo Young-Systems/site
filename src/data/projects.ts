@@ -134,4 +134,14 @@ export const projects: Project[] = [
     status: 'Operating',
     featured: false,
   },
+  {
+    category: 'professional',
+    title: 'Identity Lifecycle Management Automation',
+    services: ['integrations', 'identity', 'automation', 'msp-tools'],
+    description: 'Designed and implemented an integrated identity lifecycle management solution that enabled HR representatives to submit standardized employee onboarding, account modification, and offboarding requests, triggering automated workflows across multiple MSP platforms.',
+    tags: ['Autotask', 'Datto RMM', 'IT Glue', 'Azure Functions'],
+    status: 'Operating',
+    href: '/projects/identity-lifecycle-automation',
+    featured: true,
+  },
 ];
