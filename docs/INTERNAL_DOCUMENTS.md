@@ -29,7 +29,20 @@ npm test
 npx wrangler deploy --var "ACCESS_AUD:REPLACE_WITH_APPLICATION_AUDIENCE"
 ```
 
-Run Wrangler using an authorized Cloudflare account. Replace the placeholder with the application's actual audience tag. The Worker configuration preserves dashboard variables across deployments; keep the AUD configured. The build compiles Markdown into a bundled module; the generated file is ignored in Git and not copied to the public site's `dist/`. For ongoing updates, configure a separate Cloudflare Workers build from the `main` branch, with the repository root available, worker build directory `workers/internal-documents`, `npm ci` as installation, and `npx wrangler deploy` as the deployment command. Configure `ACCESS_AUD` on the Worker; it must not be dropped on redeploy. Do not configure an automated deployment until the existing Access policy has been applied and tested.
+Run Wrangler using an authorized Cloudflare account. Replace the placeholder with the application's actual audience tag. The Worker configuration preserves dashboard variables across deployments; keep the AUD configured. The build compiles Markdown into a bundled module; the generated file is ignored in Git and not copied to the public site's `dist/`.
+
+## Automated deployments
+
+GitHub Actions workflow `.github/workflows/deploy-internal-documents.yml` builds, tests, and deploys the documentation Worker independently of the public website. It runs only for `main`, when current guide files, Worker files, or the workflow change, and supports manual execution from the Actions tab. Archived guides and unrelated website changes do not trigger it. The workflow checks the public Access redirect before and after deployment; it never changes Access policies or deploys an unprotected preview.
+
+One-time configuration:
+
+1. In Cloudflare, create an API token specifically for the deployment. Grant Worker deployment permissions (Workers Scripts Edit, or the current Worker Editor equivalent) for the owning account, restricted to the documentation Worker where supported. Grant Workers Routes Write only for the `young-systems.com` zone if needed to reconcile the configured route. Include Account Settings Read and Zone Read only if required for Wrangler's account/zone discovery. Do not grant Access policy administration, DNS editing, or unrelated product permissions.
+2. In GitHub repository **Settings > Secrets and variables > Actions > Repository secrets**, create `INTERNAL_DOCS_CLOUDFLARE_API_TOKEN` containing the token and `INTERNAL_DOCS_CLOUDFLARE_ACCOUNT_ID` containing the Cloudflare account ID. Never commit the token or enter it into chat.
+3. Confirm the existing Worker has `ACCESS_AUD` configured and the intended Access Allow policy applies to `young-systems.com/internal/*` (or the exact documentation path). `keep_vars: true` in Wrangler preserves the existing dashboard variable during CI deployment.
+4. In GitHub **Actions > Deploy internal documentation Worker**, choose **Run workflow** on `main`. Review the build, tests, preflight protection check, deployment, and post-deployment protection check. Sign in to the hub after the first successful automated run to confirm authenticated content is also available.
+
+The workflow uses the known Access login hostname `youngsys.cloudflareaccess.com`. If the team's Access hostname changes, update `verify-access.mjs` in the same reviewed change; the safety check intentionally fails on unexpected redirects. If deployment fails, inspect the job output without exposing credentials. Manual deployment remains available using the commands above. Avoid configuring a second automatic Cloudflare Workers build at the same time, which could produce competing deployments.
 
 ## Verification
 
