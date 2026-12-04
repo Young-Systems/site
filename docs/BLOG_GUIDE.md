@@ -59,7 +59,7 @@ publishAt: 2026-10-05T09:00:00-04:00
 draft: false
 ```
 
-The article remains excluded from the site, homepage, sitemap, and direct URL until the scheduled time. GitHub schedules a rebuild every 10 minutes at minutes 7, 17, 27, 37, 47, and 57 UTC. GitHub Actions can delay or skip scheduled runs under load, and the Pages deployment also takes time. Check the Actions tab and the live article URL near the planned time; use **Run workflow** on the deploy workflow if a scheduled run is delayed. The site never includes a future article in an earlier build.
+The article remains excluded from the production site, homepage, sitemap, and direct URL until the scheduled time. The beta preview includes scheduled non-draft articles immediately for review. GitHub schedules a rebuild every 10 minutes at minutes 7, 17, 27, 37, 47, and 57 UTC. GitHub Actions can delay or skip scheduled runs under load, and the Pages deployment also takes time. Check the Actions tab and the live article URL near the planned time; use **Run workflow** on the deploy workflow if a scheduled run is delayed. A production build never includes a future article before its scheduled time.
 
 ## Common formatting
 
@@ -127,14 +127,7 @@ Preview and validate locally:
 npm run dev
 npm run check
 npm run build
+npm run build:beta
 ```
 
-Publish:
-
-```bash
-git add .
-git commit -m "Publish article title"
-git push
-```
-
-The GitHub Pages workflow deploys changes from `main`.
+Synchronize `beta` with `main` before making changes, commit the intended article files to `beta`, and push for preview. After approval, merge the beta pull request into `main`. The GitHub Pages workflow deploys changes from `main`; scheduled articles still respect `publishAt`. See [Beta preview and release workflow](BETA_PREVIEW.md).

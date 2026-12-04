@@ -1,0 +1,48 @@
+---
+import type { WorkflowDiagram } from '../data/caseStudyDiagrams';
+interface Props { diagram: WorkflowDiagram; }
+const { diagram } = Astro.props;
+---
+
+<figure class="workflow-diagram">
+  <figcaption>
+    <p class="eyebrow">{diagram.eyebrow}</p>
+    <h3>{diagram.title}</h3>
+    <p>{diagram.description}</p>
+  </figcaption>
+  <ol class="workflow-steps">
+    {diagram.steps.map((step, index) => (
+      <li class="workflow-stage">
+        {index > 0 && <div class="workflow-connector">
+          <svg aria-hidden="true" viewBox="0 0 24 32" width="24" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v26m-6-6 6 6 6-6" /></svg>
+          {step.incoming && <span>{step.incoming}</span>}
+        </div>}
+        <div class="workflow-node">
+          <h4>{step.title}</h4>
+          {step.description && <p>{step.description}</p>}
+          {step.items && <ul class="workflow-items">{step.items.map(item => <li>{item}</li>)}</ul>}
+        </div>
+      </li>
+    ))}
+  </ol>
+</figure>
+
+<style>
+  .workflow-diagram { margin: 0; padding: 2rem; border: 1px solid #36576f; border-radius: 12px; background: linear-gradient(145deg,#132638,#0e1926); }
+  figcaption { max-width: 48rem; margin-bottom: 2rem; }
+  figcaption > p:last-child { color: var(--muted); font-size: 1rem; }
+  .workflow-steps { list-style: none; margin: 0 auto; padding: 0; width: min(100%, 34rem); }
+  .workflow-stage { min-width: 0; }
+  .workflow-node { display: grid; gap: .6rem; padding: 1.2rem; border: 1px solid #36576f; border-radius: 10px; background: #0e1926b3; text-align: center; }
+  .workflow-node h4 { margin: 0; font-size: 1.15rem; line-height: 1.4; color: var(--accent-light); }
+  .workflow-node p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+  .workflow-connector { position: relative; display: flex; justify-content: center; align-items: center; min-height: 2.8rem; color: var(--accent-light); }
+  .workflow-connector span { position: absolute; left: calc(50% + 1.25rem); max-width: calc(50% - 1.25rem); font-size: .78rem; line-height: 1.3; color: var(--muted); }
+  .workflow-items { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; list-style: none; margin: .15rem 0 0; padding: 0; }
+  .workflow-items li { padding: .55rem .75rem; border: 1px solid var(--line-strong); border-radius: 7px; background: #132638; font-size: .9rem; overflow-wrap: anywhere; }
+  @media (max-width: 600px) {
+    .workflow-diagram { padding: 1.25rem; }
+    .workflow-node { padding: .9rem; }
+    .workflow-items li { max-width: 100%; }
+  }
+</style>

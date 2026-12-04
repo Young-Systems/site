@@ -1,4 +1,20 @@
-export const caseStudies = [
+import type { CaseStudyDiagram } from './caseStudyDiagrams';
+
+export interface CaseStudy {
+  slug: string;
+  title: string;
+  summary: string;
+  role: string;
+  kind: 'cloud' | 'automation' | 'network' | 'scope' | 'check' | 'handoff';
+  diagram?: CaseStudyDiagram | null;
+  tags: string[];
+  problem: string;
+  approach: string;
+  result: string;
+  highlights: { label: string; value: string }[];
+}
+
+export const caseStudies: CaseStudy[] = [
   {
     slug: 'microsoft-365-acquisition-migration',
     title: 'Bringing 70 users into one Microsoft 365 tenant',

@@ -1,0 +1,10 @@
+---
+import MigrationFlow from './MigrationFlow.astro';
+import WorkflowDiagram from './WorkflowDiagram.astro';
+import { workflowDiagrams, type CaseStudyDiagram } from '../data/caseStudyDiagrams';
+interface Props { diagram?: CaseStudyDiagram | null; }
+const { diagram } = Astro.props;
+---
+
+{diagram === 'migration' && <MigrationFlow />}
+{diagram && diagram !== 'migration' && <WorkflowDiagram diagram={workflowDiagrams[diagram]} />}

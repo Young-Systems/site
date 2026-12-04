@@ -57,14 +57,43 @@ Use a case study when a project has enough substance to describe the challenge, 
 
 1. Add an object to `caseStudies` in `src/data/caseStudies.ts` using the existing studies as templates. Provide a unique lowercase, hyphen-separated `slug`, `title`, `summary`, `role`, `kind`, `tags`, `problem`, `approach`, `result`, and `highlights` (an array of `{ label, value }` objects).
 2. Set the matching project's `href` to `/projects/<slug>` in `src/data/projects.ts`. The static route `src/pages/projects/[slug].astro` generates the page automatically from the case-study data. Matching the path exactly enables related service and project links.
-3. Review the case-study template's visualization, context, and inquiry CTA. It currently chooses the migration flow and migration inquiry for `kind: 'cloud'`, and the MSP integration flow and integration inquiry otherwise. For a study outside those two scenarios, update the template to support an appropriate visualization (or no visualization) and inquiry destination before publishing; do not reuse an unrelated diagram. The template currently introduces every study as professional experience, so update that wording for a lab case study.
+3. Choose an optional `diagram` key as described below. The `kind` field controls the page intro icon, not the diagram. The matching project's category controls professional versus lab wording, and its primary service controls the inquiry destination (migration, integrations, or general inquiry).
 4. Confirm the new card opens the correct page, the case study accurately describes the project, and related service links work.
 
 Do not publish confidential client/employer names, identifying infrastructure details, credentials, or unsupported outcome metrics. Clearly identify lab work as such and accurately represent personal contributions; professional experience is not necessarily a Young Systems client engagement.
+
+## Configure a case-study diagram (optional)
+
+In `src/data/caseStudies.ts`, set `diagram` to one of the following keys, or omit it/use `null` for a study without a diagram:
+
+| Diagram key | Visual |
+| --- | --- |
+| `migration` | Dedicated Microsoft 365 migration stages component with expandable details. |
+| `msp-integration` | Conceptual MSP platform integration flow. |
+| `identity-lifecycle` | HR request, standardized ticket, webhook, automation, and identity lifecycle outcomes. |
+
+For a new sequential workflow, add a uniquely named entry to `workflowDiagrams` in `src/data/caseStudyDiagrams.ts`. For example:
+
+```ts
+'example-workflow': {
+  eyebrow: 'Illustrative workflow',
+  title: 'From request to delivery.',
+  description: 'A conceptual view of the project workflow.',
+  steps: [
+    { title: 'Request', description: 'Capture the required information' },
+    { title: 'Processing', incoming: 'Validated request' },
+    { title: 'Outcomes', items: ['Completed task', 'Documentation'] },
+  ],
+},
+```
+
+Then reference `diagram: 'example-workflow'` in the new case study. The type-safe diagram keys are derived from this registry, and `src/components/WorkflowDiagram.astro` automatically renders the ordered steps, directional arrows, optional incoming arrow labels, and optional groups of tools or outcomes. No page-template or CSS edits are needed. Keep labels concise and verify the flow only depicts confirmed project details.
+
+For a fundamentally different visual, create a dedicated component, register its key in the `CaseStudyDiagram` type, and dispatch it in `src/components/CaseStudyDiagram.astro`. Keep the case-study route independent of diagram implementation.
 
 ## Validate and release
 
 1. Synchronize `beta` with the current `main` before starting new work.
 2. Edit the project data on `beta` and run `npm ci` if dependencies are not installed, then `npm run check`, `npm run build`, and `npm run build:beta`.
-3. Push to `beta` for review. Once deployed, review `/projects` on the beta website, including default grouping, primary and secondary category filtering, project-type filtering, empty results, mobile layout, service links, and any new case-study pages. Verify homepage placement if `featured` is enabled.
+3. Push to `beta` for review. Once deployed, review `/projects` on the beta website, including default grouping, primary and secondary category filtering, project-type filtering, empty results, mobile layout, service links, and any new case-study pages. Verify homepage placement if `featured` is enabled. For case-study diagrams, verify the correct diagram appears (or is omitted), arrow labels and workflow stages are accurate, and grouped items wrap without overflow on mobile. Check existing case studies when changing shared diagram components.
 4. Promote to `main` only after approval, following [the beta release workflow](BETA_PREVIEW.md).

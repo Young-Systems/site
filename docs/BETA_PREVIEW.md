@@ -19,7 +19,9 @@ Do not configure the production inquiry endpoint or Turnstile key on beta. It de
 
 - Commit proposed changes to `beta` using GitHub in a browser or an editor. Cloudflare automatically rebuilds it on each push.
 - Open the beta hostname on your phone or laptop to review the result.
+- For portfolio changes, use the verification checklist in [Maintaining the project portfolio](PROJECTS.md), including existing case-study diagrams when shared components change.
 - Open a pull request from `beta` to `main`. Merge only after review and approval. Merging triggers the existing GitHub Pages production deployment.
+- Check the **Deploy to GitHub Pages** action on `main` and the production URL after the deployment completes.
 - Before starting later work, sync `beta` with `main` so the preview includes production fixes.
 - The production scheduled rebuild continues to publish articles at their publication times. The beta build shows all non-draft articles, including scheduled articles, immediately; drafts remain excluded.
 
