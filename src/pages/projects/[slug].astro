@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
-import MigrationFlow from '../../components/MigrationFlow.astro';
+import CaseStudyDiagram from '../../components/CaseStudyDiagram.astro';
 import { caseStudies } from '../../data/caseStudies';
 import { projects, projectServices } from '../../data/projects';
 
@@ -84,74 +84,8 @@ const inquiryHref =
       </div>
     </section>
 
-    <!-- Microsoft 365 migration diagram -->
-    {study.diagram === 'migration' && (
-      <MigrationFlow />
-    )}
-
-    <!-- MSP integration diagram -->
-    {study.diagram === 'msp-integration' && (
-      <figure class="integration-map">
-        <figcaption>
-          <p class="eyebrow">Conceptual integration flow</p>
-          <h3>Custom logic between the tools.</h3>
-          <p>
-            A simplified view of the platforms involved,
-            rather than a production network diagram.
-          </p>
-        </figcaption>
-
-        <div class="integration-platforms">
-          <span>Autotask</span>
-          <span>Datto RMM</span>
-          <span>IT Glue</span>
-        </div>
-
-        <div class="integration-engine">
-          <strong>Azure Functions</strong>
-          <span>Custom integration logic and workflows</span>
-        </div>
-
-        <div class="integration-platforms">
-          <span>Custom Autotask workflows</span>
-          <span>PagerDuty notifications</span>
-        </div>
-      </figure>
-    )}
-
-    <!-- Identity lifecycle diagram -->
-    {study.diagram === 'identity-lifecycle' && (
-      <figure class="integration-map">
-        <figcaption>
-          <p class="eyebrow">Identity lifecycle workflow</p>
-          <h3>From HR request to account management.</h3>
-          <p>
-            A conceptual overview of the employee
-            identity lifecycle automation process.
-          </p>
-        </figcaption>
-
-        <div class="integration-platforms">
-          <span>HR representative</span>
-        </div>
-
-        <div class="integration-engine">
-          <strong>Autotask</strong>
-          <span>Guided request form and standardized ticket</span>
-        </div>
-
-        <div class="integration-engine">
-          <strong>Azure Functions</strong>
-          <span>Webhook-triggered integration workflows</span>
-        </div>
-
-        <div class="integration-platforms">
-          <span>Onboarding</span>
-          <span>Account changes</span>
-          <span>Offboarding</span>
-        </div>
-      </figure>
-    )}
+    <!-- Optional, case-study-specific diagram -->
+    <CaseStudyDiagram diagram={study.diagram} />
 
     <!-- Related services -->
     {project && (
