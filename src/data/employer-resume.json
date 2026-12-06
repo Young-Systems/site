@@ -1,0 +1,92 @@
+{
+  "name": "Samuel Young",
+  "headline": "Infrastructure Engineer | Cloud & Hybrid Systems | Identity & Automation",
+  "location": "Ohio",
+  "linkedIn": "https://www.linkedin.com/in/cyber-syoung/",
+  "summary": "Infrastructure and systems engineer with experience designing, implementing, modernizing, and supporting cloud and hybrid Microsoft environments. Skilled in Azure Virtual Desktop, Windows Server, Microsoft 365, identity and endpoint engineering, infrastructure as code, and PowerShell automation. Delivers complex infrastructure transitions, improves security and reliability, and develops repeatable operational standards. Microsoft 365 Certified: Administrator Expert.",
+  "skills": [
+    {
+      "category": "Infrastructure",
+      "details": "Microsoft Azure, Azure Virtual Desktop (AVD), host pools, session hosts, ARM templates, Windows Server, Active Directory, Group Policy, DNS, DHCP, VLANs, VPNs, firewalls"
+    },
+    {
+      "category": "Identity & Endpoint",
+      "details": "Entra ID, Entra Connect, Intune, Autopilot, Conditional Access, MFA, SSO, app registrations, enterprise applications, compliance policies, application deployment, update rings"
+    },
+    {
+      "category": "Cloud & Collaboration",
+      "details": "Microsoft 365, Exchange Online, SharePoint Online, OneDrive, Teams, Egnyte, tenant migration, BitTitan MigrationWiz, Secure Score"
+    },
+    {
+      "category": "Automation & Operations",
+      "details": "PowerShell, Microsoft Graph API, infrastructure as code (IaC), ImportExcel, CSV provisioning, monitoring, incident response, change management, ServiceNow, PagerDuty, Datto RMM, Autotask"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Cloud Services Engineer",
+      "employer": "Integrated IT Group",
+      "date": "Remote | November 2026 - Present",
+      "bullets": [
+        "Administer cloud infrastructure, Microsoft 365, identity, and endpoint platforms across approximately 20 environments and 100 managed devices, including regulated organizations.",
+        "Provision and maintain Azure Virtual Desktop infrastructure, including session hosts, host pools, and user assignments; develop reusable ARM templates to standardize deployments.",
+        "Improved Microsoft Secure Score from 43% to 72% for a healthcare organization through security control validation and remediation.",
+        "Resolve complex post-migration issues and develop repeatable remediation processes to improve operational consistency."
+      ]
+    },
+    {
+      "role": "Systems Engineer",
+      "employer": "NetCov",
+      "date": "Remote | February 2026 - October 2026",
+      "bullets": [
+        "Led infrastructure transition planning, assessment, staging, cutover, validation, documentation, and post-migration support across Microsoft 365 and file-storage platforms.",
+        "Led a 70-user Microsoft 365 tenant migration spanning Exchange Online, SharePoint, OneDrive, and Teams; coordinated Entra-joined device transitions in a roughly 70-device environment.",
+        "Engineered Intune environments from scratch for commercial and GCC High tenants supporting 50+ devices, including Autopilot, compliance, configuration, applications, and update rings.",
+        "Automated Active Directory and Microsoft 365 provisioning for 150+ users in a single CSV-driven batch, eliminating hours of manual account creation.",
+        "Configured Conditional Access and Exchange Online distribution groups; adjusted Entra Connect synchronization scope and implemented password writeback.",
+        "Automated acquisition cutover tasks and built migration tracking and licensing reports; contributed to 100+ TB of data migrations and standardized reusable PowerShell tooling and credential handling."
+      ]
+    },
+    {
+      "role": "Systems Administrator",
+      "employer": "CMIT Solutions",
+      "date": "Remote, Cincinnati, OH | September 2024 - February 2026",
+      "bullets": [
+        "Administered Windows Server, Active Directory, Group Policy, DNS/DHCP, networks, VLANs, VPNs, and firewalls across 13+ environments; served as a Tier 3 infrastructure escalation resource.",
+        "Led server and network modernization initiatives to support cloud adoption, network segmentation, policy improvements, and infrastructure reliability.",
+        "Engineered Microsoft 365 identity integrations, SSO, MFA, Conditional Access, and application registrations supporting automation.",
+        "Developed PowerShell and RMM automation for identity lifecycle management, monitoring, remediation, and API credential rotation.",
+        "Reduced print-server-related tickets by more than 90% through automated queue remediation and IT notifications.",
+        "Implemented monitoring and PagerDuty alerting to replace outsourced NOC functions; participated in 24/7 on-call operations and designed a formal change workflow with approvals and rollback plans."
+      ]
+    },
+    {
+      "role": "Technical Support Specialist II",
+      "employer": "Alternate Solutions Health Network",
+      "date": "Kettering, OH | May 2024 - September 2024",
+      "bullets": [
+        "Partnered with internal Infrastructure and Information Security teams during the CrowdStrike outage to recover affected endpoints and document response procedures.",
+        "Contributed to hybrid device join, Intune enrollment, organization-wide SharePoint adoption, and migration of on-premises AD security groups to Entra ID.",
+        "Automated directory reporting, device queries, offboarding tasks, and bulk Temporary Access Pass assignment using PowerShell, Microsoft Graph, Active Directory, and Exchange Online.",
+        "Built a ServiceNow dashboard supporting onboarding, equipment requests, and offboarding; helped reduce a 150-request backlog to 50 in two days.",
+        "Supported recurring enterprise device provisioning, imaging, licensing, and equipment deployment for new-hire classes."
+      ],
+      "previous": "Technical Support Specialist (Contract) | November 2023 - May 2024"
+    },
+    {
+      "role": "IT Help Desk Technician, Tier II",
+      "employer": "SugarCreek",
+      "date": "On-site | October 2022 - October 2023",
+      "bullets": [
+        "Supported internal IT operations, escalations, and workstation provisioning using Microsoft Intune and Azure; maintained troubleshooting documentation.",
+        "Conducted organization-wide security awareness training and prepared campaign proposals and management reports."
+      ],
+      "previous": "IT Help Desk Technician, Tier I | June 2022 - October 2022"
+    }
+  ],
+  "certifications": [
+    "Microsoft 365 Certified: Administrator Expert (2026)",
+    "Microsoft Certified: Identity and Access Administrator Associate (SC-300, 2026)",
+    "CompTIA A+ (2024) | Network+ (2024) | Security+ (2023) - Active"
+  ]
+}

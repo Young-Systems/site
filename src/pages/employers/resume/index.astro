@@ -1,8 +1,60 @@
 ---
 import EmployerLayout from '../../../layouts/EmployerLayout.astro';
+import resume from '../../../data/employer-resume.json';
+const pdf = './Samuel_Young_Resume.pdf';
 ---
 <EmployerLayout title="Resume" home="../">
-<a class="back" href="../">← Professional profile</a>
-<p class="eyebrow">Experience</p><h1>Resume</h1>
-<div class="card"><h2>Samuel Young</h2><p class="lead">Infrastructure Engineer · Cloud &amp; Hybrid Systems · Identity &amp; Automation</p><p>The downloadable resume is pending approval for publication during this beta review.</p><p><a class="button" href="https://www.linkedin.com/in/cyber-syoung/" target="_blank" rel="noopener noreferrer">View LinkedIn profile ↗</a></p></div>
+  <a class="back" href="../">← Professional profile</a>
+  <article class="resume-document" aria-labelledby="resume-name">
+    <header class="resume-heading">
+      <div>
+        <p class="eyebrow">Resume</p>
+        <h1 id="resume-name">{resume.name}</h1>
+        <p class="resume-headline">{resume.headline}</p>
+        <p class="resume-location">{resume.location} · <a href={resume.linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn profile ↗</a></p>
+      </div>
+      <div class="resume-actions">
+        <a class="button primary" href={pdf} download="Samuel_Young_Resume.pdf">Download PDF</a>
+        <a class="button" href={pdf} target="_blank" rel="noopener noreferrer">View PDF ↗</a>
+      </div>
+    </header>
+    <section class="resume-section" aria-labelledby="resume-summary">
+      <h2 id="resume-summary">Professional summary</h2>
+      <p>{resume.summary}</p>
+    </section>
+    <section class="resume-section" aria-labelledby="resume-skills">
+      <h2 id="resume-skills">Technical skills</h2>
+      <dl class="resume-skills">{resume.skills.map(skill => <div><dt>{skill.category}</dt><dd>{skill.details}</dd></div>)}</dl>
+    </section>
+    <section class="resume-section" aria-labelledby="resume-experience">
+      <h2 id="resume-experience">Professional experience</h2>
+      {resume.experience.map(job => <div class="resume-job">
+        <h3>{job.role} <span>· {job.employer}</span></h3>
+        <p class="resume-dates">{job.date}</p>
+        {job.previous && <p class="resume-dates">{job.previous}</p>}
+        <ul>{job.bullets.map(bullet => <li>{bullet}</li>)}</ul>
+      </div>)}
+    </section>
+    <section class="resume-section" aria-labelledby="resume-certs">
+      <h2 id="resume-certs">Certifications</h2>
+      <ul class="resume-certifications">{resume.certifications.map(certification => <li>{certification}</li>)}</ul>
+    </section>
+  </article>
 </EmployerLayout>
+<style is:inline>
+.resume-document{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(1.25rem,4vw,2.75rem);max-width:940px;margin-inline:auto}
+.resume-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:2rem;padding:0 0 1.75rem;border-bottom:1px solid var(--line)}
+.resume-heading h1{font-size:clamp(2.25rem,4.5vw,3.5rem);margin-bottom:.65rem}
+.resume-headline{font-weight:600;color:var(--fg);margin:0 0 .5rem}
+.resume-location{font-size:.9rem;margin:0}.resume-location a{color:var(--accent-light);text-decoration:underline;text-underline-offset:.2em}
+.resume-actions{display:flex;flex-direction:column;gap:.6rem;min-width:145px}.resume-actions a{text-align:center;white-space:nowrap}
+.resume-section{margin-top:1.75rem}.resume-section h2{font-size:1.15rem;font-weight:600;color:var(--accent-light);letter-spacing:.02em;border-bottom:1px solid var(--line);padding-bottom:.6rem;margin-bottom:1rem}
+.resume-section p{margin:.35rem 0;color:var(--fg);line-height:1.7}
+.resume-skills{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0}.resume-skills div{background:var(--surface-raised);border:1px solid var(--line);padding:1rem;border-radius:8px}.resume-skills dt{font-weight:700;color:var(--fg);margin-bottom:.35rem}.resume-skills dd{margin:0;color:var(--muted);line-height:1.65}
+.resume-job{margin:1.5rem 0;padding-bottom:1.25rem;border-bottom:1px solid var(--line)}.resume-job:last-child{border:0;padding-bottom:0;margin-bottom:0}
+.resume-job h3{font-size:1.15rem;line-height:1.45;margin:0 0 .4rem;letter-spacing:-.015em}.resume-job h3 span{color:var(--accent-light);font-weight:500}
+.resume-job .resume-dates{font-size:.88rem;color:var(--muted);margin:.2rem 0}
+.resume-job ul,.resume-certifications{padding-left:1.25rem;margin:.8rem 0 0}.resume-job li,.resume-certifications li{padding-left:.2rem;margin-bottom:.45rem;color:var(--fg);line-height:1.65}.resume-job li::marker,.resume-certifications li::marker{color:var(--accent-light)}
+@media(max-width:640px){.resume-heading{flex-direction:column;gap:1.15rem}.resume-actions{flex-direction:row;flex-wrap:wrap;min-width:0}.resume-skills{grid-template-columns:1fr}.resume-document{padding:1.2rem}}
+@media print{.resume-document{padding:0;border:0;background:white;color:black;max-width:none}.resume-heading{display:block!important;border-bottom:1px solid #999;padding-bottom:.5rem}.resume-heading h1{font-size:24pt}.resume-actions{display:none}.resume-section{margin-top:16px}.resume-section h2{font-size:12pt;color:#066ba5;border-color:#aaa}.resume-section p,.resume-skills dt,.resume-skills dd,.resume-job li,.resume-certifications li,.resume-headline,.resume-location,.resume-job h3 span,.resume-job .resume-dates{color:#111}.resume-job{border-color:#aaa;padding-bottom:.6rem;margin:.8rem 0}.resume-skills div{background:white;border-color:#aaa}.resume-job h3,.resume-section h2{break-after:avoid}.resume-job li{break-inside:avoid}.resume-heading .eyebrow{color:#066ba5}.resume-location a{color:#111}.resume-certifications{break-inside:avoid}}
+</style>
