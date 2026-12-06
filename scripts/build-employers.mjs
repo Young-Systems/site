@@ -1,0 +1,15 @@
+import { spawnSync } from 'node:child_process';
+import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+const env = { ...process.env, SITE_URL: 'https://employers.young-systems.com' };
+delete env.BUFFER_API_KEY;
+delete env.SITE_PREVIEW;
+delete env.PUBLIC_SITE_PREVIEW;
+const result = spawnSync(process.execPath, ['node_modules/astro/astro.js', 'build'], { stdio: 'inherit', env });
+if (result.status !== 0) process.exit(result.status ?? 1);
+rmSync('dist-employers', { recursive: true, force: true });
+cpSync('dist/employers', 'dist-employers', { recursive: true });
+mkdirSync('dist-employers/images/profile', { recursive: true });
+cpSync('dist/images/profile/samuel-young.jpg', 'dist-employers/images/profile/samuel-young.jpg');
+cpSync('dist/favicon-v2.png', 'dist-employers/favicon-v2.png');
+writeFileSync('dist-employers/_headers', '/*\n  X-Robots-Tag: noindex, nofollow\n');
+writeFileSync('dist-employers/robots.txt', 'User-agent: *\nAllow: /\n');
