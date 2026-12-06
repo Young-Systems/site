@@ -1,0 +1,27 @@
+---
+interface Props { title: string; home?: string; }
+const { title, home = './' } = Astro.props;
+const preview = import.meta.env.PUBLIC_SITE_PREVIEW === 'true';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" /><meta name="theme-color" content="#090e16" />
+<meta name="description" content="Professional portfolio of Samuel Young, infrastructure and systems engineer." />
+<link rel="icon" href="/favicon-v2.png" /><title>{title} | Samuel Young</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{preview && <div class="preview">Beta preview · Not for distribution</div>}
+<div class="wrap">
+<header><a href={home} class="brand">Samuel Young<span>Professional profile</span></a><a class="linkedin" href="https://www.linkedin.com/in/cyber-syoung/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></header>
+<main id="main"><slot /></main>
+<footer><span>Samuel Young · Infrastructure &amp; Systems Engineering</span><a href="https://www.linkedin.com/in/cyber-syoung/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a></footer>
+</div>
+<style is:global is:inline>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#090e16;--panel:#101a28;--surface-raised:#162438;--line:#25364b;--line-strong:#43617f;--fg:#f2f2f3;--muted:#a3a5ad;--accent:#007cc4;--accent-light:#72c7f3;--mono:'IBM Plex Mono',Consolas,monospace;--sans:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#007cc418,transparent 42rem),var(--bg);color:var(--fg);font:16px/1.65 var(--sans)}a{color:inherit}a:focus-visible{outline:3px solid var(--accent-light);outline-offset:5px}.wrap{width:min(calc(100% - 40px),1040px);margin:auto}.skip{position:absolute;left:1rem;top:-6rem}.skip:focus{top:1rem;z-index:10;background:white;color:black;padding:1rem}.preview{text-align:center;background:#162438;color:#d5efff;padding:.45rem;font-size:.8rem}header,footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.25rem 0;border-bottom:1px solid var(--line)}header a,footer a{text-decoration:none}.brand{font-weight:700;letter-spacing:-.03em;font-size:1.15rem}.brand span{display:block;color:var(--muted);font-size:.72rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase}.linkedin,.button{border:1px solid var(--line-strong);padding:.75rem 1rem;border-radius:6px;font-weight:600;font-size:.9rem;text-decoration:none;display:inline-block}.button.primary{background:#066ba5;color:#fff;border-color:#228ac5}.button.primary:hover{background:#0879b9;border-color:var(--accent-light)}.linkedin:hover,.button:hover{border-color:var(--accent-light)}main{min-height:65vh;padding:clamp(2.5rem,7vw,5rem) 0}h1,h2,h3{line-height:1.15;letter-spacing:-.035em;margin:0 0 .75rem}h1{font-size:clamp(2.6rem,4.5vw,4rem);font-weight:600}h2{font-size:clamp(1.6rem,3vw,2.4rem)}h3{font-size:1.28rem}.eyebrow{text-transform:uppercase;letter-spacing:.1em;font:500 .875rem var(--mono);color:var(--accent-light);margin:0 0 1rem}.muted,p{color:var(--muted)}.lead{font-size:1.15rem;max-width:680px}.hero{display:grid;grid-template-columns:1fr 180px;gap:2rem;align-items:center;margin-bottom:3.5rem}.portrait{width:180px;height:180px;object-fit:cover;border-radius:2rem .5rem 2rem .5rem;border:1px solid #3778a2;box-shadow:0 20px 70px #0005}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.6rem;display:flex;flex-direction:column;min-width:0}.choice{text-decoration:none;min-height:230px;background:linear-gradient(145deg,#14273a,#0e1926);transition:border-color .2s,background .2s,transform .2s}.choice:hover{border-color:var(--accent-light);transform:translateY(-4px)}.choice:hover h2{color:var(--accent-light)}@media(prefers-reduced-motion:reduce){.choice{transition:none}.choice:hover{transform:none}}.action{margin-top:auto;color:var(--accent-light);font-weight:700}.card p{margin:0 0 1rem}.card .eyebrow{color:var(--accent-light)}.tag{display:inline-block;margin:.3rem .35rem 0 0;padding:.2rem .55rem;border:1px solid var(--line);border-radius:5px;font-size:.75rem;color:var(--muted)}.section{margin:3rem 0}.back{display:inline-block;color:var(--muted);font-size:.9rem;margin-bottom:2rem}.article{display:block;text-decoration:none}.article:hover h3{color:var(--accent-light)}footer{border-top:1px solid var(--line);border-bottom:0;color:var(--muted);font-size:.8rem}footer a{color:var(--accent-light)}@media(max-width:640px){.hero{grid-template-columns:1fr;gap:1rem}.portrait{width:110px;height:110px;grid-row:1}.grid{grid-template-columns:1fr}.choice{min-height:190px}footer{align-items:flex-start;flex-direction:column}.wrap{width:calc(100% - 32px)}}@media print{body{background:white;color:black}.preview,header,footer,.skip,.back,.button{display:none}main{padding:0}.card{background:white;border-color:#ccc}p,.muted,.tag{color:#333}.eyebrow,.card .eyebrow{color:#066ba5}}
+</style>
+</body></html>
