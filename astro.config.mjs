@@ -8,6 +8,6 @@ const site = process.env.SITE_URL || (isPreview ? 'https://test-website.cloud.yo
 export default defineConfig({
   site,
   markdown: { rehypePlugins: [[externalLinks, { origin: 'https://young-systems.com' }]] },
-  integrations: isPreview ? [] : [sitemap()],
+  integrations: isPreview ? [] : [sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/employers/') })],
   output: 'static',
 });
