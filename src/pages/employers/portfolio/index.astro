@@ -6,9 +6,19 @@ import { isPostPublished } from '../../../utils/posts';
 import { getPublicationDate } from '../../../utils/dates';
 const published = (await getCollection('blog', ({data}) => isPostPublished(data) && (data.publishAt ?? data.publishedAt) <= new Date())).sort((a,b) => getPublicationDate(b).valueOf() - getPublicationDate(a).valueOf()).slice(0,6);
 const base = 'https://young-systems.com';
+const isPreview = import.meta.env.PUBLIC_SITE_PREVIEW === 'true';
+// The source marker is navigation context, not a tracking identifier.
+const anchorId = (kind: 'project' | 'article', path: string) => kind + '-' + path.replace(/^\/+|\/+$/g, '').replace(/[^a-zA-Z0-9_-]/g, '-');
+const portfolioLink = (path: string, anchor: string) => {
+  const url = new URL(path, base);
+  if (url.origin !== base) return url.href;
+  url.searchParams.set('from', 'employers');
+  url.searchParams.set('returnAnchor', anchor);
+  return isPreview ? url.pathname + url.search + url.hash : url.href;
+};
 ---
 <EmployerLayout title="Engineering portfolio" home="../">
 <a class="back" href="../">← Professional profile</a><p class="eyebrow">Selected work</p><h1>Engineering portfolio</h1><p class="lead">Examples of infrastructure transitions, identity lifecycle management, automation, and ongoing technical exploration.</p>
-{Object.entries(projectCategories).map(([key,category]) => <section class="section"><h2>{category.title}</h2><p>{category.description}</p><div class="grid">{projects.filter(project=>project.category===key).sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured))).map(project=><article class="card"><p class="eyebrow">{project.status}</p><h3>{project.title}</h3><p>{project.summary || project.description}</p><div>{project.tags.map(tag=><span class="tag">{tag}</span>)}</div>{project.href&&<p style="margin-top:1rem"><a class="button" href={new URL(project.href,base).href} target="_blank" rel="noopener noreferrer">Read case study ↗</a></p>}</article>)}</div></section>)}
-{published.length>0&&<section class="section"><p class="eyebrow">Technical writing</p><h2>Recent articles</h2><div class="grid">{published.map(post=><a class="card article" href={new URL('/blog/'+post.id+'/',base).href} target="_blank" rel="noopener noreferrer"><p class="eyebrow">{post.data.category}</p><h3>{post.data.title}</h3><p>{post.data.description}</p><span class="action">Read article ↗</span></a>)}</div></section>}
+{Object.entries(projectCategories).map(([key,category]) => <section class="section"><h2>{category.title}</h2><p>{category.description}</p><div class="grid">{projects.filter(project=>project.category===key).sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured))).map(project=><article class="card" id={project.href ? anchorId("project", project.href) : undefined}><p class="eyebrow">{project.status}</p><h3>{project.title}</h3><p>{project.summary || project.description}</p><div>{project.tags.map(tag=><span class="tag">{tag}</span>)}</div>{project.href&&<p style="margin-top:1rem"><a class="button" href={portfolioLink(project.href, anchorId("project", project.href))}>Read case study →</a></p>}</article>)}</div></section>)}
+{published.length>0&&<section class="section"><p class="eyebrow">Technical writing</p><h2>Recent articles</h2><div class="grid">{published.map(post=><a class="card article" id={anchorId("article", post.id)} href={portfolioLink("/blog/" + post.id + "/", anchorId("article", post.id))}><p class="eyebrow">{post.data.category}</p><h3>{post.data.title}</h3><p>{post.data.description}</p><span class="action">Read article →</span></a>)}</div></section>}
 </EmployerLayout>

@@ -39,8 +39,33 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {isPreview && <aside class="preview-banner" aria-label="Website preview"><strong>Beta preview</strong> · Includes scheduled articles. Changes are awaiting review. <a href="https://young-systems.com">Visit the live site</a></aside>}
     <div class="shell">
       <Header />
-      <main id="main"><slot /></main>
+      <main id="main">
+        <aside class="employer-return" data-employer-return hidden aria-label="Employer portfolio navigation"><div><strong>Viewing from the employer portfolio</strong><p>Return to Samuel Young’s portfolio to continue exploring his experience.</p></div><a class="button primary" data-employer-back href={isPreview ? '/employers/portfolio/' : 'https://employers.young-systems.com/portfolio/'}>← Return to employer portfolio</a></aside>
+        <slot />
+        <aside class="employer-return" data-employer-return hidden aria-label="Employer portfolio navigation"><div><strong>Continue exploring the portfolio</strong><p>Browse additional projects and technical articles.</p></div><a class="button primary" data-employer-back href={isPreview ? '/employers/portfolio/' : 'https://employers.young-systems.com/portfolio/'}>← Return to employer portfolio</a></aside>
+      </main>
       <Footer />
     </div>
+    <style is:inline>
+      .employer-return:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:1.25rem;margin:1.5rem 0;padding:1.2rem 1.4rem;border:1px solid var(--line-strong);border-left:3px solid var(--accent-light);border-radius:8px;background:var(--surface)}
+      .employer-return[hidden]{display:none}
+      .employer-return p{color:var(--muted);margin:.25rem 0 0;font-size:.9rem}
+      .employer-return .button{flex-shrink:0}
+      @media(max-width:640px){.employer-return:not([hidden]){flex-direction:column;align-items:flex-start}.employer-return .button{width:100%;justify-content:center}}
+      @media print{.employer-return{display:none!important}}
+    </style>
+    <script is:inline define:vars={{ isPreview }}>
+      (() => {
+        if (!/^\/(projects|blog)\/.+/.test(window.location.pathname)) return;
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('from') !== 'employers') return;
+        // Only a fixed employer portal destination and a restricted card anchor are accepted.
+        const target = new URL(isPreview ? '/employers/portfolio/' : 'https://employers.young-systems.com/portfolio/', window.location.origin);
+        const anchor = params.get('returnAnchor');
+        if (anchor && /^(project|article)-[a-zA-Z0-9_-]{1,150}$/.test(anchor)) target.hash = anchor;
+        document.querySelectorAll('[data-employer-back]').forEach(link => link.href = target.href);
+        document.querySelectorAll('[data-employer-return]').forEach(banner => banner.hidden = false);
+      })();
+    </script>
   </body>
 </html>
