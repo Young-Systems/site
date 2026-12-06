@@ -27,6 +27,7 @@ Changes take effect after restarting the dev server or rebuilding the deployment
 
 - [Adding and categorizing projects, case studies, and diagrams](docs/PROJECTS.md)
 - [Certifications and portfolio maintenance](docs/PORTFOLIO_GUIDE.md)
+- [Employer portal: resume, portfolio, and deployment](docs/EMPLOYER_PORTAL.md)
 - [Blog publishing guide](docs/BLOG_GUIDE.md)
 - [LinkedIn/Buffer feed configuration](docs/BUFFER_FEED.md)
 - [Beta preview and release workflow](docs/BETA_PREVIEW.md)
