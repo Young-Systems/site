@@ -4,7 +4,7 @@ import { projects, projectCategories } from '../../../data/projects';
 import { getCollection } from 'astro:content';
 import { isPostPublished } from '../../../utils/posts';
 import { getPublicationDate } from '../../../utils/dates';
-const published = (await getCollection('blog', ({data}) => isPostPublished(data))).sort((a,b) => getPublicationDate(b).valueOf() - getPublicationDate(a).valueOf()).slice(0,6);
+const published = (await getCollection('blog', ({data}) => isPostPublished(data) && (data.publishAt ?? data.publishedAt) <= new Date())).sort((a,b) => getPublicationDate(b).valueOf() - getPublicationDate(a).valueOf()).slice(0,6);
 const base = 'https://young-systems.com';
 ---
 <EmployerLayout title="Engineering portfolio" home="../">
