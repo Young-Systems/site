@@ -1,4 +1,5 @@
 ---
+import { isBusiness } from '../../data/site';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import CaseStudyDiagram from '../../components/CaseStudyDiagram.astro';
@@ -88,7 +89,7 @@ const inquiryHref =
     <CaseStudyDiagram diagram={study.diagram} />
 
     <!-- Related services -->
-    {project && (
+    {isBusiness && project && (
       <section
         class="case-service-links"
         aria-label="Related services"
@@ -112,9 +113,9 @@ const inquiryHref =
 
     <!-- Case study navigation -->
     <nav class="actions" aria-label="Case study navigation">
-      <a class="button primary" href={inquiryHref}>
+      {isBusiness && <a class="button primary" href={inquiryHref}>
         Discuss similar work
-      </a>
+      </a>}
 
       <a
         class="text-link"

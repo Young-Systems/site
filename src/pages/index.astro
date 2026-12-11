@@ -24,15 +24,15 @@ const dateLabel = (date: Date) => new Intl.DateTimeFormat('en-US', { month: 'sho
   <div class="home-refresh">
     <section class="hero home-hero" aria-labelledby="hero-heading">
       <div class="hero-message">
-        <p class="eyebrow">Independent infrastructure engineering</p>
-        <h1 id="hero-heading">Infrastructure that works.<br /><span>Automation that lasts.</span></h1>
-        <p class="hero-copy">{isBusiness ? 'Move your next IT project forward with practical engineering for Microsoft cloud, automation, and infrastructure.' : 'Hands-on projects and practical ideas in Microsoft cloud, automation, and infrastructure.'}</p>
-        <div class="actions"><a class="button primary" href={isBusiness ? '/services#inquiry' : '/projects'}>{isBusiness ? 'Discuss a project' : 'Explore projects'}</a><a class="text-link" href="/projects">See the work</a></div>
+        <p class="eyebrow">{isBusiness ? 'Independent infrastructure engineering' : 'Infrastructure engineering portfolio'}</p>
+        <h1 id="hero-heading">{isBusiness ? <>Infrastructure that works.<br /><span>Automation that lasts.</span></> : 'Samuel Young'}</h1>
+        <p class="hero-copy">{isBusiness ? 'Move your next IT project forward with practical engineering for Microsoft cloud, automation, and infrastructure.' : 'I’m a cloud services engineer working across Microsoft 365, Azure, identity, and infrastructure automation. Explore professional case studies, homelab projects, and technical articles.'}</p>
+        <div class="actions"><a class="button primary" href={isBusiness ? '/services#inquiry' : '/projects'}>{isBusiness ? 'Discuss a project' : 'Explore projects'}</a><a class="text-link" href={isBusiness ? "/projects" : "https://employers.young-systems.com/resume/"}>{isBusiness ? "See the work" : "View résumé"}</a></div>
         {isBusiness && <p class="home-availability">Weekdays after 5 PM Eastern · Weekends by arrangement</p>}
       </div>
       <figure class="engineer-portrait">
-        <div class="portrait-frame"><img src="/images/profile/samuel-young.jpg" alt="Samuel Young, principal engineer and founder of Young Systems" width="840" height="840" fetchpriority="high" /></div>
-        <figcaption><strong>Sam Young</strong><span>Principal Engineer · Founder</span><a href="/about">Meet your engineer</a></figcaption>
+        <div class="portrait-frame"><img src="/images/profile/samuel-young.jpg" alt="Samuel Young" width="840" height="840" fetchpriority="high" /></div>
+        <figcaption><strong>Sam Young</strong><span>{isBusiness ? "Principal Engineer · Founder" : "Cloud Services Engineer"}</span><a href="/about">About me</a></figcaption>
       </figure>
     </section>
     {servicesConfig.acceptingProjects && <>
@@ -43,7 +43,7 @@ const dateLabel = (date: Date) => new Intl.DateTimeFormat('en-US', { month: 'sho
       </section>
     </>}
     <section class="section home-work" aria-labelledby="work-heading">
-      <div class="home-section-heading"><div><p class="eyebrow">Selected work</p><h2 id="work-heading">Built. Tested. Documented.</h2></div><a class="text-link" href="/projects">View all projects</a></div>
+      <div class="home-section-heading"><div><p class="eyebrow">Selected work</p><h2 id="work-heading">{isBusiness ? "Built. Tested. Documented." : "Engineering projects"}</h2></div><a class="text-link" href="/projects">View all projects</a></div>
       <div class="grid">{featuredProjects.map(project => <ProjectCard project={project} visual compact />)}</div>
     </section>
     {servicesConfig.acceptingProjects && <section class="section home-process" aria-labelledby="process-heading">
@@ -56,10 +56,10 @@ const dateLabel = (date: Date) => new Intl.DateTimeFormat('en-US', { month: 'sho
       <a class="text-link" href="/msp-partners">How MSP partnerships work</a>
     </section>}
     {posts.length > 0 && <section class="section home-reading" aria-labelledby="reading-heading">
-      <div class="home-section-heading"><div><p class="eyebrow">Field notes</p><h2 id="reading-heading">Lessons from the work.</h2></div><a class="text-link" href="/blog">All articles</a></div>
+      <div class="home-section-heading"><div><p class="eyebrow">Field notes</p><h2 id="reading-heading">{isBusiness ? "Lessons from the work." : "Recent articles"}</h2></div><a class="text-link" href="/blog">All articles</a></div>
       <div class="home-article-grid">{posts.map(post => <a class="home-article" href={`/blog/${post.id}/`}><p class="eyebrow">{post.data.category}</p><h3>{post.data.title}</h3><time datetime={getPublicationDate(post).toISOString()}>{dateLabel(getPublicationDate(post))}</time><span class="service-detail-link">Read article</span></a>)}</div>
     </section>}
-    {socialPosts.length > 0 && <section class="section home-social" aria-labelledby="social-heading">
+    {isBusiness && socialPosts.length > 0 && <section class="section home-social" aria-labelledby="social-heading">
       <div class="home-section-heading"><div><p class="eyebrow">From LinkedIn</p><h2 id="social-heading">A little more current.</h2></div><a class="text-link" href="/updates">All updates</a></div>
       <div class="social-grid">{socialPosts.slice(0, 3).map(post => <SocialPostCard post={post} compact />)}</div>
     </section>}
