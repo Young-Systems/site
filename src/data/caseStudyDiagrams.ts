@@ -16,6 +16,17 @@ export interface WorkflowDiagram {
 // Each diagram describes only the architecture relevant to its case study.
 // Use a dedicated component for diagrams that need a different layout.
 export const workflowDiagrams = {
+  expiry: {
+    eyebrow: 'Credential monitoring',
+    title: 'From expiry date to notification',
+    description: 'The backup runs independently. Only the monitor needs to check the date.',
+    steps: [
+      { title: 'Azure timer', description: 'Start the PowerShell function.' },
+      { title: 'Microsoft Graph', incoming: 'Managed identity', description: 'Read credential expiry metadata.' },
+      { title: 'Reminder window', incoming: 'Compare dates', description: 'Decide whether a reminder is due.' },
+      { title: 'ntfy', incoming: 'When due', description: 'Send the alert using a token referenced from Key Vault.' },
+    ],
+  },
   'msp-integration': {
     eyebrow: 'Conceptual integration flow',
     title: 'Custom logic between the tools.',

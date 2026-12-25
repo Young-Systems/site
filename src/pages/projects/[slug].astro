@@ -51,6 +51,7 @@ const inquiryHref =
       </p>
     </PageIntro>
 
+    {project?.category === 'lab' && <p><a class="text-link" href="/architecture">Explore the lab architecture</a></p>}
     <!-- Project highlights -->
     <dl class="case-highlights">
       {study.highlights.map(item => (
