@@ -39,6 +39,29 @@ export const workflowDiagrams = {
       { title: 'Identity lifecycle outcomes', items: ['Onboarding', 'Account changes', 'Offboarding'] },
     ],
   },
+  'backup-recovery': {
+    eyebrow: 'Backup and recovery flow',
+    title: 'From local exports to a verified offsite copy',
+    description: 'The host collects configuration exports. The return path tests whether the encrypted copies can be recovered.',
+    steps: [
+      { title: 'Configuration sources', items: ['Pi-hole and UniFi containers', 'OPNsense virtual machine', 'Proxmox host'] },
+      { title: 'Centralized storage on Proxmox', incoming: 'Scheduled collection', description: 'Python organizes dated exports by service and checks their age.' },
+      { title: 'rclone', description: 'Encrypts file contents and names locally before upload.' },
+      { title: 'SharePoint backup library', incoming: 'Encrypted copy', description: 'Stores offsite copies separately from the local archives.' },
+      { title: 'Recovery check on Proxmox', incoming: 'Download and decrypt', description: 'The weekly audit compares SHA-256 hashes of recovered files with the local originals.' },
+    ],
+  },
+  'graylog-events': {
+    eyebrow: 'Event flow',
+    title: 'From a log entry to a search result',
+    description: 'Each source uses its own input. Both paths converge in Graylog.',
+    steps: [
+      { title: 'Event sources', items: ['OPNsense → Syslog', 'Python backup jobs → GELF'] },
+      { title: 'Graylog inputs', description: 'Receive firewall logs and structured backup events.' },
+      { title: 'Graylog Data Node', incoming: 'Index messages', description: 'OpenSearch indexes the messages for retrieval.' },
+      { title: 'Graylog search', incoming: 'Query results', description: 'Find the test message and confirm it came from the expected host.' },
+    ],
+  },
 } satisfies Record<string, WorkflowDiagram>;
 
 export type CaseStudyDiagram = 'migration' | keyof typeof workflowDiagrams;

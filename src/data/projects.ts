@@ -145,4 +145,14 @@ export const projects: Project[] = [
     href: '/projects/proxmox-offsite-backups',
     featured: false,
   },
+  {
+    category: 'lab',
+    title: 'Centralized logging with Graylog',
+    services: ['infrastructure', 'integrations', 'automation'],
+    description: 'I brought firewall and backup events into Graylog and traced a missing test message from the sending host through Docker to the search index.',
+    tags: ['Graylog', 'Docker', 'Syslog', 'GELF'],
+    status: 'Operating',
+    href: '/projects/graylog-centralized-logging',
+    featured: false,
+  },
 ];
