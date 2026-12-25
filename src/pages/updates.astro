@@ -1,9 +1,11 @@
 ---
+import { isBusiness } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SocialPostCard from '../components/SocialPostCard.astro';
 import ServiceIcon from '../components/ServiceIcon.astro';
 import { socialPosts } from '../data/social';
 import { socialLinks } from '../data/site';
+if (!isBusiness) return Astro.redirect('/blog/');
 ---
 <BaseLayout title="Updates | Young Systems" description="Published Young Systems LinkedIn posts on Microsoft cloud, automation, infrastructure, and MSP operations.">
   <div class="updates-refresh">

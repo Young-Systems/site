@@ -1,10 +1,11 @@
 ---
 import { introBookingUrl } from '../data/site';
-import { socialLinks, isLimitedAvailability, siteDescription } from '../data/site';
+import { socialLinks, isBusiness, isLimitedAvailability, siteDescription } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServiceIcon from '../components/ServiceIcon.astro';
 import { servicesConfig, services } from '../data/services';
 import { projects, projectServices, type ProjectService } from '../data/projects';
+if (!isBusiness) return Astro.redirect('/projects/');
 const projectServiceForIndex = (index: number) => (Object.keys(projectServices) as ProjectService[]).find(key => projectServices[key].serviceIndex === index)!;
 const serviceGroups = [
   { id: 'microsoft', kind: 'cloud' as const, title: 'Microsoft Cloud & Identity', description: 'A clear plan for users, access, and devices.', indexes: [0, 3, 4] },

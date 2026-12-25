@@ -48,7 +48,7 @@ export const projects: Project[] = [
     services: ['migration', 'automation'],
     description: 'PowerShell-driven discovery, staging, validation, and remediation workflows for Microsoft 365 migration projects.',
     tags: ['PowerShell', 'Microsoft Graph', 'Exchange Online'],
-    status: 'In progress',
+    status: 'Completed',
     featured: false,
   },
   {
@@ -58,16 +58,7 @@ export const projects: Project[] = [
     summary: 'Microsoft Graph reporting to review group membership and standardize access with department owners.',
     description: 'By utilizing Graph, I am able to build a custom report to export current user and group membership. With this data, I work with department heads to confirm usage and standardize access provisions.',
     tags: ['Microsoft 365', 'Microsoft Graph', 'Entra ID'],
-    status: 'In progress',
-    featured: false,
-  },
-  {
-    category: 'professional',
-    title: 'Documentation Standardization',
-    services: ['msp-tools', 'planning'],
-    description: 'I am a part of an effort that would standardize documentation company-wide. This effort is in the early stages.',
-    tags: ['Automation', 'Infrastructure', 'IT Glue'],
-    status: 'In progress',
+    status: 'Operating',
     featured: false,
   },
   {
@@ -81,7 +72,7 @@ export const projects: Project[] = [
   },
   {
     category: 'lab',
-    title: 'Segmented Proxmox Homelab',
+    title: 'Segmented Proxmox Environment',
     services: ['infrastructure'],
     description: 'Multi-node virtualization environment with OPNsense routing, isolated service networks, centralized DNS, and secure remote access.',
     tags: ['Proxmox', 'OPNsense', 'VLANs', 'NetBird'],

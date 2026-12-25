@@ -1,4 +1,5 @@
 ---
+import { isBusiness } from '../data/site';
 import PageIntro from '../components/PageIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
@@ -7,14 +8,14 @@ const activeServices = (Object.keys(projectServices) as ProjectService[]).filter
 ---
 
 <BaseLayout title="Projects | Young Systems" description="Infrastructure, Microsoft cloud, and automation projects by Samuel Young.">
-  <PageIntro eyebrow="Projects" title="Engineering in practice." description="Explore selected professional work and hands-on lab projects by the services and capabilities they demonstrate." kind="network"><span slot="title">Engineering<br /><span>in practice.</span></span></PageIntro>
+  <PageIntro eyebrow="Projects" title="Engineering in practice." description="Explore selected professional work and hands-on lab projects by the engineering disciplines they demonstrate." kind="network"><span slot="title">Engineering<br /><span>in practice.</span></span></PageIntro>
   <div class="project-filters" hidden>
     <label>Engineering category<select id="project-service-filter"><option value="all">All engineering categories</option>{activeServices.map(key => <option value={key}>{projectServices[key].title}</option>)}</select></label>
     <label>Project type<select id="project-type-filter"><option value="all">All project types</option>{Object.entries(projectCategories).map(([key, category]) => <option value={key}>{category.title}</option>)}</select></label>
     <p id="project-filter-summary" role="status" aria-live="polite"></p>
   </div>
   {activeServices.map(key => <section id={key} class="section project-service-section" aria-labelledby={`${key}-heading`} data-service-section={key}>
-    <div class="home-section-heading"><div><p class="eyebrow">Engineering experience</p><h2 id={`${key}-heading`}>{projectServices[key].title}</h2></div><p><a class="text-link" href={`/services#service-${key}`}>Explore related services</a></p></div>
+    <div class="home-section-heading"><div><p class="eyebrow">Engineering experience</p><h2 id={`${key}-heading`}>{projectServices[key].title}</h2></div>{isBusiness && <p><a class="text-link" href={`/services#service-${key}`}>Explore related services</a></p>}</div>
     <div class="grid">{projects.filter(project => project.services.includes(key)).map(project => <div class="project-filter-item" data-project-type={project.category} data-primary={project.services[0] === key} hidden={project.services[0] !== key}><ProjectCard project={project} visual /></div>)}</div>
   </section>)}
 </BaseLayout>

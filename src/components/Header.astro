@@ -3,7 +3,7 @@ import { isBusiness } from '../data/site';
 const path = Astro.url.pathname;
 const groups = [
   ...(isBusiness ? [{ label: 'Work together', links: [['Services', '/services'], ['MSP partnerships', '/msp-partners'], ['Pricing', '/pricing']] }] : []),
-  { label: 'Resources', links: [['Articles', '/blog'], ['Projects', '/projects'], ['Updates', '/updates']] },
+  { label: 'Resources', links: [['Articles', '/blog'], ['Projects', '/projects'], ...(isBusiness ? [['Updates', '/updates']] : [])] },
   { label: isBusiness ? 'About Us' : 'About Me', links: [[isBusiness ? 'Young Systems' : 'My Profile', '/about'], ['Certifications', '/certifications']] },
 ];
 ---
