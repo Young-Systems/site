@@ -74,7 +74,7 @@ export const projects: Project[] = [
     category: 'lab',
     title: 'Segmented Proxmox Environment',
     services: ['infrastructure'],
-    description: 'Multi-node virtualization environment with OPNsense routing, isolated service networks, centralized DNS, and secure remote access.',
+    description: 'I segmented a Proxmox lab with OPNsense routing, isolated service networks, centralized DNS, and secure remote access.',
     tags: ['Proxmox', 'OPNsense', 'VLANs', 'NetBird'],
     status: 'Operating',
     featured: false,
@@ -231,9 +231,114 @@ export const projects: Project[] = [
     category: 'lab',
     title: 'Website Inquiry Automation with n8n',
     services: ['automation', 'integrations'],
-    description: 'I’m developing a workflow that converts website inquiries into CRM contacts to reduce manual data entry.',
+    description: 'I paused work on a workflow designed to turn website inquiries into CRM contacts.',
     tags: ['n8n', 'CRM'],
-    status: 'In Progress',
+    status: 'On Hold',
     featured: false,
+  },
+  {
+    "category": "lab",
+    "title": "Catching a backup credential before it expires",
+    "services": [
+      "automation",
+      "identity",
+      "infrastructure"
+    ],
+    "description": "I built a PowerShell function that checks the expiry date in Microsoft Entra ID and sends reminders through ntfy.",
+    "tags": [
+      "Azure Functions",
+      "Microsoft Graph",
+      "PowerShell",
+      "Key Vault"
+    ],
+    "status": "Operating",
+    "href": "/projects/credential-expiry",
+    "featured": false
+  },
+  {
+    "category": "lab",
+    "title": "Moving application state out of containers",
+    "services": [
+      "infrastructure",
+      "automation"
+    ],
+    "description": "I moved Jellyfin and Audiobookshelf settings onto the Proxmox host while keeping the paths each application expects.",
+    "tags": [
+      "Proxmox",
+      "LXC",
+      "SQLite"
+    ],
+    "status": "Completed",
+    "href": "/projects/container-storage",
+    "featured": false
+  },
+  {
+    "category": "lab",
+    "title": "Finding unused space in a thin pool",
+    "services": [
+      "infrastructure",
+      "planning"
+    ],
+    "description": "I measured how much capacity Proxmox recovered after removing unused resources and trimming container filesystems.",
+    "tags": [
+      "Proxmox",
+      "LVM",
+      "Linux"
+    ],
+    "status": "Completed",
+    "href": "/projects/storage-reclamation",
+    "featured": false
+  },
+  {
+    "category": "lab",
+    "title": "Putting lab automation under version control",
+    "services": [
+      "automation",
+      "infrastructure"
+    ],
+    "description": "I compared production backup scripts with Git, then consolidated 13 Compose definitions into nine review templates.",
+    "tags": [
+      "Git",
+      "Docker Compose",
+      "Ansible"
+    ],
+    "status": "In Progress",
+    "href": "/projects/infrastructure-source",
+    "featured": false
+  },
+  {
+    "category": "lab",
+    "title": "Proving an offsite restore works",
+    "services": [
+      "planning",
+      "infrastructure",
+      "automation"
+    ],
+    "description": "I recovered 12 encrypted backup files into an isolated directory and compared each one with its local source.",
+    "tags": [
+      "rclone",
+      "SharePoint",
+      "Recovery"
+    ],
+    "status": "Completed",
+    "href": "/projects/recovery-validation",
+    "featured": false
+  },
+  {
+    "category": "lab",
+    "title": "Routing remote access to selected services",
+    "services": [
+      "infrastructure",
+      "identity"
+    ],
+    "description": "I used NetBird routing peers to reach private applications across segmented networks behind carrier-grade NAT.",
+    "tags": [
+      "NetBird",
+      "OPNsense",
+      "Network segmentation"
+    ],
+    "status": "Operating",
+    "href": "/projects/private-access",
+    "featured": false
   },
 ];

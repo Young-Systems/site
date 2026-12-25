@@ -9,6 +9,7 @@ const activeServices = (Object.keys(projectServices) as ProjectService[]).filter
 
 <BaseLayout title="Projects | Young Systems" description="Infrastructure, Microsoft cloud, and automation projects by Samuel Young.">
   <PageIntro eyebrow="Projects" title="Engineering in practice." description="Explore selected professional work and hands-on lab projects by the engineering disciplines they demonstrate." kind="network"><span slot="title">Engineering<br /><span>in practice.</span></span></PageIntro>
+  <p style="margin:0 0 2rem"><a class="text-link" href="/architecture">Explore the interactive lab map and engineering decisions →</a></p>
   <div class="project-filters" hidden>
     <label>Engineering category<select id="project-service-filter"><option value="all">All engineering categories</option>{activeServices.map(key => <option value={key}>{projectServices[key].title}</option>)}</select></label>
     <label>Project type<select id="project-type-filter"><option value="all">All project types</option>{Object.entries(projectCategories).map(([key, category]) => <option value={key}>{category.title}</option>)}</select></label>
