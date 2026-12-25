@@ -58,4 +58,21 @@ export const caseStudies: CaseStudy[] = [
       { label: 'Outcome', value: 'Standardized, automated workflows' },
     ],
   },
+  {
+    slug: 'proxmox-offsite-backups',
+    title: 'Testing recovery before replacing a Proxmox drive',
+    summary: 'My home lab relied on one disk with over 95,000 hours of use. Before replacing it, I wanted to know which configurations I could recover if the host disappeared.',
+    role: 'Infrastructure engineer',
+    kind: 'automation',
+    diagram: null,
+    tags: ['Proxmox', 'Python', 'systemd', 'rclone', 'SharePoint', 'Azure Functions'],
+    problem: 'The host, firewall, DNS service, and network controller each stored their settings differently. A disk failure could take the services and their local exports offline together. I needed a copy outside the lab and a way to catch stale exports even when the transfer succeeded.',
+    approach: 'I wrote a Python collector and scheduled it with systemd. An hourly job checks a restricted SFTP inbox for OPNsense exports. A daily job archives Proxmox settings, generates a Pi-hole export, and collects UniFi backups. I used rclone to encrypt file contents and names before upload. I granted the backup app write access to one SharePoint library and confirmed that it could not list a neighboring library. I also built a PowerShell Azure Function that checks credential expiry through Microsoft Graph and sends reminders through ntfy. A weekly audit downloads and decrypts the files, then compares SHA-256 hashes against the local copies.',
+    result: 'I restored 12 files into an empty directory, compared them byte for byte with the originals, and confirmed the Proxmox archive could be read. The first full audit verified all 16 files, including the firewall export. The freshness check also flagged a real gap. All five UniFi backups passed verification, but the newest was 24 days old. The test established file recovery for these configurations. A full guest rebuild remains untested.',
+    highlights: [
+      { label: 'Configuration sources', value: '4 systems' },
+      { label: 'Restore test', value: '12 identical files' },
+      { label: 'First full audit', value: '16 of 16 verified' },
+    ],
+  },
 ];

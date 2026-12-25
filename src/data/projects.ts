@@ -144,4 +144,14 @@ export const projects: Project[] = [
     href: '/projects/identity-lifecycle-automation',
     featured: true,
   },
+  {
+    category: 'lab',
+    title: 'Encrypted offsite backups for Proxmox',
+    services: ['infrastructure', 'automation', 'identity'],
+    description: 'I automated configuration backups from four systems to SharePoint, restored 12 files for comparison, and verified all 16 files in the first full audit.',
+    tags: ['Proxmox', 'Python', 'rclone', 'SharePoint'],
+    status: 'Operating',
+    href: '/projects/proxmox-offsite-backups',
+    featured: false,
+  },
 ];
