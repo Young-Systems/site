@@ -137,10 +137,10 @@ export const projects: Project[] = [
   },
   {
     category: 'lab',
-    title: 'Encrypted offsite backups for Proxmox',
+    title: 'Proxmox backups and outage alerts',
     services: ['infrastructure', 'automation', 'identity'],
-    description: 'I automated configuration backups from four systems to SharePoint, restored 12 files for comparison, and verified all 16 files in the first full audit.',
-    tags: ['Proxmox', 'Python', 'rclone', 'SharePoint'],
+    description: 'I verified 12 files restored from encrypted SharePoint backups, tested ntfy backup notifications, and confirmed outage and recovery emails during a heartbeat test.',
+    tags: ['Proxmox', 'Python', 'rclone', 'SharePoint', 'ntfy'],
     status: 'Operating',
     href: '/projects/proxmox-offsite-backups',
     featured: false,
